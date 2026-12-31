@@ -234,9 +234,6 @@ body[data-exercise="fini-co"] .field-row { padding: .14rem; }
 .relationship-rules .relationship-rule p { margin: .45rem 0 0; }
 .studio-grid.bank-hidden { grid-template-columns: minmax(0, 1fr); }
 .studio-grid.bank-hidden .bank-panel { display: none; }
-.instructor-answer-view .slot { cursor: default; }
-.instructor-answer-view .diagram-stage { min-width: 1180px; }
-.instructor-answer-view .canvas-scroll { scrollbar-gutter: auto; }
 .table-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(225px, 1fr)); gap: .8rem; align-items: start; }
 .table-card { border: 2px solid var(--accent); border-radius: .6rem; overflow: hidden; background: #fff; }
 .table-entity { padding: .55rem; background: var(--accent); }
@@ -266,8 +263,6 @@ body[data-exercise="fini-co"] .field-row { padding: .14rem; }
     overflow-wrap: anywhere;
     word-break: break-word;
 }
-.instructor-answer-view .diagram-table .slot { padding: .34rem .38rem; }
-.instructor-answer-view .diagram-table .slot-value { font-size: .72rem; letter-spacing: -.01em; }
 .table-entity .slot { color: var(--accent-dark); text-align: center; border-color: rgba(255,255,255,.8); }
 .slot.has-value { border-style: solid; border-color: var(--accent); background: var(--accent-soft); }
 .slot.drop-ready { outline: 3px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }

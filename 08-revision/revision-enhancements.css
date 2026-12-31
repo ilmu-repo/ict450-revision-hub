@@ -1,116 +1,69 @@
-.model-label {
-  margin-bottom: 7px;
-}
-
-.model-answer {
-  max-height: 520px;
-  border: 1px solid #304a67;
-}
-
 .flashcard {
-  min-height: 440px;
-  padding: 0;
-  overflow: hidden;
+  max-width: 45rem;
+  margin: 0 auto;
+  text-align: center;
 }
-
-.flashcard-scene,
+.flashcard-scene { perspective: 1300px; }
 .flashcard-inner {
-  min-height: 440px;
-}
-
-.flashcard-scene {
-  perspective: 1300px;
-}
-
-.flashcard-inner {
-  position: relative;
+  display: grid;
+  min-height: 20rem;
   transform-style: preserve-3d;
-  transition: transform 0.55s cubic-bezier(0.2, 0.72, 0.28, 1);
+  transition: transform .55s cubic-bezier(.2,.72,.28,1);
 }
-
-.flashcard-inner.is-flipped {
-  transform: rotateY(180deg);
-}
-
+.flashcard-inner.is-flipped { transform: rotateY(180deg); }
 .flashcard-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 34px;
-  overflow: auto;
+  gap: 10px;
+  min-width: 0;
+  padding: clamp(16px,3.8vw,32px);
+  border-radius: inherit;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
-
-.flashcard-front {
-  background: linear-gradient(145deg, #fff 0%, #f5f9fd 100%);
+.flashcard-front h2 {
+  max-width: 27ch;
+  margin: 9px 0;
+  font-size: clamp(1.36rem, 3.7vw, 1.95rem);
 }
-
+.flashcard-front .chapter-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  text-transform: capitalize;
+}
 .flashcard-back {
+  background: #f0f7f5;
+  border-radius: 12px;
   transform: rotateY(180deg);
-  background: linear-gradient(145deg, #fff 0%, #eef7f4 100%);
 }
-
-.flip-hint {
-  margin: 0 0 18px;
-  color: var(--muted);
-  font-size: 0.9rem;
+.flash-answer { max-width: 55ch; padding-block: 8px; font-size: 1.05rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.flash-answer p { margin: 0; }
+.rating-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  width: min(100%,25rem);
 }
-
-.flashcard .flash-answer {
-  width: 100%;
-  margin: 18px 0 0;
-  background: rgba(255, 255, 255, 0.82);
+.rating-button {
+  flex: 1 1 auto;
+  min-width: min(100%,5rem);
+  max-width: 100%;
+  padding-inline: 9px;
+  font-size: .95rem;
 }
+.rating-button.again { color: var(--quiz-red); }
+.rating-button.learning { color: var(--quiz-amber); }
+.rating-button.remembered { color: var(--quiz-green); }
+.flashcard-complete { padding: clamp(16px,4vw,30px); text-align: left; }
 
-.flashcard-complete {
-  padding: 34px;
-  text-align: left;
+@media (max-width: 679px) {
+  .flashcard-inner { min-height: 17rem; }
 }
-
-@media (max-width: 620px) {
-  .site-header nav {
-    justify-content: space-between;
-    gap: 0;
-    overflow-x: hidden;
-  }
-
-  .site-header .nav-button {
-    padding-inline: 6px;
-    white-space: nowrap;
-  }
-
-  .flashcard,
-  .flashcard-scene,
-  .flashcard-inner {
-    min-height: 520px;
-  }
-
-  .flashcard-face {
-    padding: 20px;
-  }
-
-  .flashcard-complete {
-    padding: 20px;
-  }
-}
-
-@media (max-width: 380px) {
-  .site-header nav {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .flashcard-inner {
-    transition: none;
-  }
-}
-.progress-position-note {
-  margin: 16px 0 0;
-  color: var(--muted);
+  .flashcard-inner { transition: none; }
 }

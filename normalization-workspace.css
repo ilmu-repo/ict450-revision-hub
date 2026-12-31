@@ -1,0 +1,80 @@
+.normalization-workspace {
+  grid-template-columns:minmax(0, .8fr) minmax(0, 1.5fr);
+  align-items:start;
+}
+
+.normalization-workspace .normalization-work h2 { margin-top:0; }
+.normalization-work #workStage { max-width:14rem; }
+.normalization-stages {
+  display:grid;
+  grid-template-columns:repeat(var(--stage-count, 4),minmax(0,1fr));
+  gap:7px;
+  padding:0;
+  margin:14px 0;
+  list-style:none;
+}
+.normalization-stage {
+  display:grid;
+  gap:2px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  padding:7px 9px;
+  font-size:.85rem;
+  color:#455d73;
+  overflow-wrap:anywhere;
+}
+.normalization-stage[aria-current] { border-color:var(--blue2); box-shadow:inset 0 0 0 1px var(--blue2); }
+.normalization-stage strong { color:var(--navy); }
+.normalization-stage[data-state="pass"] { background:#edf8f2; color:#155338; }
+.normalization-stage[data-state="review"] { background:#fff6db; color:#654418; }
+
+.relation-help { margin:7px 0; max-width:60ch; }
+.relation-help code,.relation-example code { color:var(--navy); font-weight:700; }
+.relation-example {
+  padding:9px 12px;
+  margin:9px 0;
+  border-left:3px solid #8fa8cb;
+  background:#f4f7fb;
+  overflow-wrap:anywhere;
+}
+#relationDraft { min-height:8rem; tab-size:2; }
+.normalization-work .normalization-option {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  margin:12px 0;
+  font-weight:600;
+}
+.normalization-work .normalization-option[hidden] { display:none; }
+.normalization-option input { flex:none; accent-color:var(--blue2); }
+.normalization-status { margin:10px 0; color:#455d73; font-size:.91rem; }
+.normalization-feedback {
+  padding:12px 14px;
+  border-left:4px solid #aa7316;
+  background:#fff8e8;
+  overflow-wrap:anywhere;
+}
+.normalization-feedback.is-pass { border-color:#267151; background:#f1f9f5; }
+.normalization-feedback h3 { margin:0 0 6px; color:var(--navy); }
+.normalization-feedback p,.normalization-feedback ul { margin:6px 0; }
+.normalization-feedback ul { padding-inline-start:1.2em; }
+.normalization-feedback li + li { margin-top:5px; }
+.normalization-notes {
+  margin-top:20px;
+  padding-top:14px;
+  border-top:1px solid var(--line);
+}
+.normalization-notes summary,.normalization-feedback summary {
+  color:var(--blue2);
+  cursor:pointer;
+  font-weight:700;
+}
+.normalization-notes[open] > summary { margin-bottom:12px; }
+.normalization-model { margin-top:14px; }
+
+@media (max-width:820px) {
+  .normalization-workspace { grid-template-columns:minmax(0,1fr); }
+}
+@media (max-width:380px) {
+  .normalization-stage { padding-inline:5px; }
+}

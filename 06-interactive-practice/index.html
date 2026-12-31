@@ -3,110 +3,126 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17365d">
+  <meta name="theme-color" content="#f5f7fc">
   <meta name="description" content="ICT450 question practice, Microsoft Access SQL feedback, and interactive ERD exercises.">
-  <meta name="ict450-release" content="2026.10.04-r62">
+  <meta name="ict450-release" content="v2">
   <title>ICT450 Practice Studio</title>
-  <link rel="stylesheet" href="styles.css?v=2026.10.04-r62">
+  <link rel="stylesheet" href="../study-shell.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=v2">
+  <script src="../study-storage.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to practice content</a>
 
-  <header class="site-header">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">DB</span>
-      <span><strong>ICT450</strong><small>Practice Studio</small></span>
+  <header class="hub-header">
+    <div class="hub-top">
+      <a class="hub-brand" href="../index.html#home" aria-label="ICT450 Home">
+        <span class="study-brand-mark" aria-hidden="true"><span class="study-icon icon-1"></span></span>
+        <span><strong>ICT450</strong><small>Revision Hub</small></span>
+      </a>
+      <nav class="hub-primary" aria-label="Main navigation">
+        <a href="../index.html#lecture-notes">Lecture Notes</a>
+        <a href="../index.html#materials">Study materials</a>
+        <a href="index.html" class="is-active" aria-current="page">Practice</a>
+        <a href="../index.html#exams">Past exams</a>
+      </nav>
+      <div class="hub-header-actions">
+        <a class="study-search-link" href="../index.html#search" aria-label="Search">
+          <span class="study-icon icon-search" aria-hidden="true"></span><span class="search-button-label">Search</span>
+        </a>
+      </div>
     </div>
-    <a class="hub-home-link" href="../index.html">← Revision Hub</a>
-    <nav class="main-nav" aria-label="Practice sections">
-      <button class="nav-button is-active" data-view="home">Overview</button>
-      <button class="nav-button" data-view="library">Practice bank</button>
-      <button class="nav-button" data-view="sql">SQL workshop</button>
-      <button class="nav-button" data-view="erd">ERD studio</button>
-    </nav>
-    <button class="progress-button" id="progressButton" type="button" aria-label="Show saved progress">
-      <span id="headerProgress">0%</span>
-      <small>local progress</small>
-    </button>
   </header>
 
-  <main id="main-content">
+  <main id="main-content" class="practice-main" tabindex="-1" data-practice-view="home">
+    <div class="practice-toolbar">
+      <nav class="practice-tabs" aria-label="Practice sections">
+        <button class="nav-button is-active" type="button" data-view="home" aria-label="Practice overview"><span aria-hidden="true">←</span> Practice</button>
+        <button class="nav-button" type="button" data-view="library">Question bank</button>
+        <button class="nav-button" type="button" data-view="sql">SQL Workshop</button>
+        <button class="nav-button" type="button" data-view="erd">ERD exercises</button>
+      </nav>
+      <button class="progress-button" id="progressButton" type="button">Saved progress</button>
+    </div>
     <section class="view is-visible" id="view-home" data-view-panel="home">
-      <div class="hero shell">
-        <div>
-          <p class="eyebrow">ICT450 practice</p>
-          <h1>ICT450 Practice Studio</h1>
-          <p class="hero-copy">Work through past-paper concepts, build Microsoft Access SQL, and audit your own Crow's Foot diagrams.</p>
-          <div class="hero-actions">
-            <button class="primary-button" data-go="sql">Start SQL practice</button>
-            <button class="secondary-button" data-go="erd">Open ERD studio</button>
-          </div>
-        </div>
-        <aside class="hero-note" aria-label="How feedback works">
-          <strong>Feedback boundary</strong>
-          <p>The SQL checker examines statement structure, tables, clauses, functions and date bounds. A positive result is not a correctness verdict: it does not run the query or replace lecturer marking.</p>
-        </aside>
-      </div>
-
-      <div class="shell dashboard-grid" aria-label="Practice collection summary">
-        <article class="metric-card"><span id="metricPractice">108</span><strong>question parts</strong><p>Filter by session, chapter or activity type.</p></article>
-        <article class="metric-card"><span id="metricSql">33</span><strong>SQL exercises</strong><p>DDL, joins, grouping, subqueries and action queries.</p></article>
-        <article class="metric-card"><span id="metricErd">8</span><strong>interactive ERD builders</strong><p>Four supplied scenarios in Chen and Crow's Foot formats.</p></article>
-        <article class="metric-card accent-card"><span id="metricDone">0</span><strong>items reviewed</strong><p>Progress stays only in this browser on this device.</p></article>
-      </div>
-
-      <section class="shell section-block">
-        <div class="section-heading"><div><p class="eyebrow">Recommended route</p><h2>Practice options</h2></div></div>
+      <h1 tabindex="-1">Practice</h1>
+      <section class="practice-group" aria-labelledby="practiceSkills">
+        <h2 id="practiceSkills">Practise a skill</h2>
         <div class="route-grid">
-          <button class="route-card" data-go="library"><span>01</span><strong>Recall</strong><p>Attempt a question before comparing your response.</p></button>
-          <button class="route-card" data-go="sql"><span>02</span><strong>Construct</strong><p>Write complete Access SQL and inspect missing structural features.</p></button>
-          <button class="route-card" data-go="erd"><span>03</span><strong>Design</strong><p>Draw independently, then self-check every entity and business rule.</p></button>
+          <button class="route-card" type="button" data-go="erd"><span class="route-icon erd-icon"><span class="study-icon icon-4" aria-hidden="true"></span></span><span class="study-icon icon-arrow route-arrow" aria-hidden="true"></span><strong>ERD exercises</strong><small>Chen and Crow’s Foot</small></button>
+          <a class="route-card" href="../index.html#normalization"><span class="route-icon norm-icon"><span class="study-icon icon-5" aria-hidden="true"></span></span><span class="study-icon icon-arrow route-arrow" aria-hidden="true"></span><strong>Normalization</strong><small>Sarah’s record · July 2026 Q3(c)</small></a>
+          <button class="route-card" type="button" data-go="sql"><span class="route-icon"><span class="study-icon icon-7" aria-hidden="true"></span></span><span class="study-icon icon-arrow route-arrow" aria-hidden="true"></span><strong>SQL Workshop</strong><small>Microsoft Access · <span id="metricSql">33</span> parts</small></button>
         </div>
+      </section>
+      <section class="practice-group" aria-labelledby="practiceRecall">
+        <h2 id="practiceRecall">Questions and recall</h2>
+        <ul class="practice-link-list">
+          <li><button type="button" data-go="library"><span class="route-icon"><span class="study-icon icon-paper" aria-hidden="true"></span></span><strong>Question bank</strong><small><span id="metricPractice">108</span> parts from Questions 1–4</small><span class="study-icon icon-arrow" aria-hidden="true"></span></button></li>
+          <li><a href="../08-revision/index.html?view=activities"><span class="route-icon norm-icon"><span class="study-icon icon-pen" aria-hidden="true"></span></span><strong>Chapter quizzes</strong><small>Choose a chapter or review mistakes</small><span class="study-icon icon-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="../08-revision/index.html?view=flashcards"><span class="route-icon cards-icon"><span class="study-icon icon-book" aria-hidden="true"></span></span><strong>Flashcards</strong><small>Recall key terms and rate your confidence</small><span class="study-icon icon-arrow" aria-hidden="true"></span></a></li>
+          <li><a href="../index.html#assessment-prep"><span class="route-icon"><span class="study-icon icon-paper" aria-hidden="true"></span></span><strong>Assessment preparation</strong><small>Handwritten SQL papers and group project checklist</small><span class="study-icon icon-arrow" aria-hidden="true"></span></a></li>
+        </ul>
       </section>
     </section>
 
-    <section class="view shell app-view" id="view-library" data-view-panel="library" aria-labelledby="libraryTitle">
+    <section class="view" id="view-library" data-view-panel="library" aria-labelledby="libraryTitle">
       <div class="section-heading">
-        <div><p class="eyebrow">Structured practice</p><h1 id="libraryTitle">ICT450 Question Bank</h1></div>
-        <p id="libraryCount" class="result-count"></p>
+        <h1 id="libraryTitle" tabindex="-1">Question bank</h1>
       </div>
-      <div class="filter-bar" role="search">
+      <details class="bank-filters" id="bankFilters">
+        <summary>Search and filter questions</summary>
+        <div class="filter-bar" role="search" aria-label="Filter questions">
         <label class="search-field"><span>Search</span><input id="librarySearch" type="search" placeholder="Topic, wording or item ID"></label>
         <label><span>Activity</span><select id="libraryType"><option value="all">All activities</option></select></label>
         <label><span>Session</span><select id="librarySession"><option value="all">All sessions</option></select></label>
         <label><span>Chapter</span><select id="libraryChapter"><option value="all">All chapters</option></select></label>
-      </div>
+        </div>
+      </details>
       <div class="library-layout">
-        <div class="question-list" id="libraryList" aria-label="Filtered practice questions"></div>
+        <details class="bank-picker" id="bankPicker">
+          <summary>Choose a question <span id="libraryCount" role="status"></span></summary>
+          <div class="question-list" id="libraryList" aria-label="Filtered practice questions"></div>
+        </details>
         <article class="detail-card" id="libraryDetail" aria-live="polite"></article>
       </div>
     </section>
 
-    <section class="view shell app-view" id="view-sql" data-view-panel="sql" aria-labelledby="sqlTitle">
+    <section class="view" id="view-sql" data-view-panel="sql" aria-labelledby="sqlTitle">
       <div class="section-heading">
-        <div><p class="eyebrow">Microsoft Access SQL</p><h1 id="sqlTitle">SQL workshop</h1></div>
-        <div class="pager"><button id="sqlPrev" type="button">Previous</button><span id="sqlPosition"></span><button id="sqlNext" type="button">Next</button></div>
+        <h1 id="sqlTitle" tabindex="-1">SQL Workshop</h1>
       </div>
       <div class="workshop-layout">
-        <aside class="workshop-menu">
-          <label><span>Choose session</span><select id="sqlSession"></select></label>
-          <div id="sqlQuestionList" class="compact-list"></div>
-        </aside>
         <article class="work-card">
-          <div class="item-heading"><div><span class="item-id" id="sqlId"></span><h2 id="sqlPrompt"></h2></div><span class="mark-badge" id="sqlMarks"></span></div>
-          <a class="source-paper-link" id="sqlPaperLink" href="#" target="_blank" rel="noopener">Open the source examination paper</a>
-          <details class="case-context is-hidden" id="sqlContext" open><summary>Case information</summary><pre id="sqlContextText"></pre></details>
-          <div class="instruction-callout"><strong>Before checking:</strong> complete the statement and keep every condition required by the question.</div>
+          <div class="item-heading"><p class="item-meta"><span class="item-id" id="sqlId"></span><span class="mark-badge" id="sqlMarks"></span></p><h2 id="sqlPrompt" tabindex="-1"></h2></div>
+          <div class="exam-source-links sql-return">
+            <a class="source-paper-link" id="sqlExamLink" href="../index.html#exams">View exam question</a>
+            <a class="source-paper-link" id="sqlCurrentExamLink" href="#" hidden>View this exam question</a>
+          </div>
+          <details class="case-context" id="sqlContext"><summary>Source &amp; schema</summary>
+            <a class="source-paper-link" id="sqlPaperLink" href="#" target="_blank" rel="noopener">Open Question 4 in the paper (PDF)</a>
+            <pre id="sqlContextText"></pre>
+          </details>
+          <details class="workshop-menu" id="sqlPicker">
+            <summary>Change question <span id="sqlPosition"></span></summary>
+            <label><span>Exam session</span><select id="sqlSession"></select></label>
+            <div id="sqlQuestionList" class="compact-list"></div>
+            <div class="pager"><button id="sqlPrev" type="button">Previous</button><button id="sqlNext" type="button">Next</button></div>
+          </details>
           <label class="editor-label" for="sqlEditor">Your Microsoft Access SQL</label>
-          <textarea id="sqlEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your SQL here..."></textarea>
+          <textarea id="sqlEditor" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Write your SQL here..." aria-describedby="sqlDraftStatus"></textarea>
+          <p id="sqlDraftStatus" class="draft-status" role="status"></p>
           <div class="button-row">
             <button class="primary-button" id="checkSql" type="button">Check structure</button>
-            <button class="secondary-button" id="insertSkeleton" type="button">Insert skeleton</button>
-            <button class="secondary-button" id="revealSql" type="button" aria-expanded="false">Reveal model</button>
-            <button class="text-button danger-text" id="clearSql" type="button">Clear</button>
+            <button class="secondary-button" id="revealSql" type="button" aria-expanded="false" aria-controls="sqlModel">Reveal model</button>
           </div>
+          <div class="button-row draft-actions">
+            <button class="text-button" id="insertSkeleton" type="button">Insert skeleton</button>
+            <button class="text-button" id="copyDraft" type="button" hidden>Copy draft</button>
+            <button class="text-button" id="finishSqlDraft" type="button" hidden>Finish draft</button>
+            <button class="text-button danger-text" id="clearSql" type="button">Clear draft</button>
+          </div>
+          <p class="sql-feedback-boundary">Check structure looks for required SQL clauses. Run the query in Microsoft Access to verify the result.</p>
           <section class="feedback-panel" id="sqlFeedback" aria-live="polite">
-            <strong>Ready when you are.</strong><p>The checker will examine the structure of your attempt.</p>
           </section>
           <section class="model-panel is-hidden" id="sqlModel" aria-live="polite">
             <div class="model-heading"><strong>Model SQL</strong><button class="copy-button" id="copySql" type="button">Copy</button></div>
@@ -117,9 +133,9 @@
       </div>
     </section>
 
-    <section class="view shell app-view" id="view-erd" data-view-panel="erd" aria-labelledby="erdTitle">
+    <section class="view" id="view-erd" data-view-panel="erd" aria-labelledby="erdTitle">
       <div class="section-heading">
-        <div><p class="eyebrow">Interactive diagram practice</p><h1 id="erdTitle">ERD exercise library</h1></div>
+        <h1 id="erdTitle" tabindex="-1">ERD exercise library</h1>
       </div>
       <p class="erd-guide-intro">Each exercise links to its own test question extract. For step-by-step worked examples from final examinations, browse the <a href="../03-erd-guide/past-examination-erd.html">Past Examination ERD Questions</a>.</p>
       <section class="erd-notation-group" aria-labelledby="chenExercisesTitle">
@@ -132,27 +148,39 @@
         </div>
       </section>
       <section class="erd-notation-group" aria-labelledby="crowExercisesTitle">
-        <div class="erd-notation-heading"><h2 id="crowExercisesTitle">Crow's Foot notation</h2><span>4 exercises</span></div>
+        <div class="erd-notation-heading"><h2 id="crowExercisesTitle">Crow's Foot notation</h2><span>5 exercises</span></div>
         <div class="erd-exercise-grid">
           <article class="erd-exercise-card"><h3>Fini&amp;Co Desserts</h3><p>Resolve Package-Confectionery without inventing a staff-order relationship.</p><a href="erd-exercises/fini-co-crows-foot.html">Open exercise</a></article>
           <article class="erd-exercise-card"><h3>Tarpack Gallery</h3><p>Model unique artwork sales and role-labelled staff monitoring.</p><a href="erd-exercises/tarpack-gallery-crows-foot.html">Open exercise</a></article>
           <article class="erd-exercise-card"><h3>Splash &amp; Swim Club</h3><p>Connect registration directly to swimmer and keep round performance dependent on registration.</p><a href="erd-exercises/splash-swim-crows-foot.html">Open exercise</a></article>
           <article class="erd-exercise-card"><h3>Medical Clinic</h3><p>Resolve Appointment-Treatment and keep dosage, instructions and duration on the bridge.</p><a href="erd-exercises/medical-clinic-crows-foot.html">Open exercise</a></article>
+          <article class="erd-exercise-card"><h3>Student Merit Activities</h3><p>July 2026 Q5(a) · Build the exam ERD and compare it with the worked guide.</p><a href="erd-exercises/july-2026-q5a-crows-foot.html">Open exercise</a></article>
         </div>
       </section>
     </section>
   </main>
 
-  <dialog id="progressDialog" class="progress-dialog">
+  <nav class="study-mobile-nav" aria-label="Main navigation">
+    <a href="../index.html#lecture-notes" aria-label="Lecture Notes"><span class="study-icon icon-book" aria-hidden="true"></span><span>Notes</span></a>
+    <a href="../index.html#materials" aria-label="Study materials"><span class="study-icon icon-folder" aria-hidden="true"></span><span>Materials</span></a>
+    <a href="index.html" class="is-active" aria-current="page"><span class="study-icon icon-pen" aria-hidden="true"></span><span>Practice</span></a>
+    <a href="../index.html#exams" aria-label="Past exams"><span class="study-icon icon-paper" aria-hidden="true"></span><span>Exams</span></a>
+  </nav>
+
+  <dialog id="progressDialog" class="progress-dialog" aria-labelledby="progressTitle">
     <form method="dialog">
-      <div class="dialog-heading"><div><p class="eyebrow">This device only</p><h2>Your saved progress</h2></div><button class="close-button" aria-label="Close">×</button></div>
+      <div class="dialog-heading"><h2 id="progressTitle">Your saved progress</h2><button class="close-button" aria-label="Close">×</button></div>
       <div class="progress-summary" id="progressSummary"></div>
-      <p class="muted">Progress is stored locally. It is not submitted and does not affect assessment marks.</p>
-      <button class="text-button danger-text" id="resetProgress" type="button">Reset all local progress</button>
+      <p><a href="../index.html#progress">View all study progress</a></p>
+      <p class="muted">Opening a model records a review. A question counts as checked when you use Check structure with a SQL response. These counts stay in this browser.</p>
+      <button class="text-button danger-text" id="resetProgress" type="button">Reset Practice Studio history</button>
     </form>
   </dialog>
 
-  <script src="practice-data.js?v=2026.10.04-r62"></script>
-  <script src="app.js?v=2026.10.04-r62"></script>
+  <script src="practice-data.js?v=v2"></script>
+  <script src="../practice-history.js?v=2"></script>
+  <script src="../hub-resume.js?v=2"></script>
+  <script src="../exam-papers.js?v=2"></script>
+  <script src="app.js?v=v2"></script>
 </body>
 </html>

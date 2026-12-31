@@ -1,17 +1,12 @@
 (() => {
   "use strict";
+  const study = window.ICT450_STUDY;
 
   const DATA = window.ICT450_PRACTICE_DATA;
-  const STORAGE_KEY = "ict450-practice-studio-v1";
-  const EXAM_PAPERS = {
-    "February 2023": "../04-exams/repaired/FEB23%20-%20repaired%20derivative.pdf",
-    "July 2023": "../04-exams/ocr/JULY23%20-%20searchable%20OCR.pdf",
-    "January 2024": "../04-exams/ocr/JAN24%20-%20searchable%20OCR.pdf",
-    "July 2024": "../04-exams/official/JULY24.pdf",
-    "February 2025": "../04-exams/repaired/FEB25%20-%20repaired%20derivative.pdf",
-    "July 2025": "../04-exams/official/JULY25.pdf",
-    "July 2026": "../04-exams/ocr/JULY26%20-%20searchable%20OCR.pdf",
-  };
+  const practiceHistory = window.ICT450_PRACTICE_HISTORY;
+  const DRAFT_KEY_PREFIX = "ict450-sql-draft-v1:";
+  const SQL_ROUTE_PREFIX = "#sql/";
+  const exams = window.ICT450_EXAM_PAPERS;
   const $ = (id) => document.getElementById(id);
   const unique = (values) => [...new Set(values)];
   const escapeHtml = (value) => String(value)
@@ -21,54 +16,40 @@
     .replaceAll('"', "&quot;")
     .replaceAll("'", "&#039;");
 
-  function loadState() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
-      const practiceIds = new Set(DATA.practice.map((item) => item.id));
-      const sqlIds = new Set(DATA.sql.map((item) => item.id));
-      return {
-        reviewed: Array.isArray(saved.reviewed) ? saved.reviewed.filter((id) => practiceIds.has(id)) : [],
-        sqlAttempted: Array.isArray(saved.sqlAttempted) ? saved.sqlAttempted.filter((id) => sqlIds.has(id)) : [],
-      };
-    } catch {
-      return { reviewed: [], sqlAttempted: [] };
-    }
-  }
-
-  let state = loadState();
+  let state = practiceHistory.snapshot();
   let librarySelected = DATA.practice[0]?.id || "";
   let sqlIndex = 0;
+  let currentView = "home";
+  const unsavedDrafts = new Map();
 
-  function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {
-      // The practice activities remain usable when a browser blocks local
-      // storage for file-based pages; only persistence is unavailable.
-    }
+  function addUnique(field, value) {
+    practiceHistory.record(field, value);
     updateProgress();
   }
 
-  function addUnique(field, value) {
-    if (!state[field].includes(value)) state[field].push(value);
-    saveState();
-  }
-
-  function reviewedSet() {
-    return new Set([...state.reviewed, ...state.sqlAttempted]);
+  function libraryStatus(id) {
+    const reviewed = state.reviewed.includes(id);
+    const checked = state.sqlAttempted.includes(id);
+    if (reviewed && checked) return "Reviewed · SQL checked";
+    if (reviewed) return "Reviewed";
+    if (checked) return "SQL checked";
+    return "";
   }
 
   function updateProgress() {
-    const reviewed = reviewedSet();
-    const percent = DATA.practice.length ? Math.round((reviewed.size / DATA.practice.length) * 100) : 0;
-    $("headerProgress").textContent = `${percent}%`;
-    $("metricDone").textContent = reviewed.size;
+    state = practiceHistory.snapshot();
+    const reviewed = state.reviewed.length;
     $("progressSummary").innerHTML = `
-      <div><strong>${reviewed.size}</strong><span>unique parts attempted</span></div>
-      <div><strong>${state.sqlAttempted.length}</strong><span>SQL attempts</span></div>`;
+      <div><strong>${reviewed} / ${DATA.practice.length}</strong><span>Model responses reviewed</span></div>
+      <div><strong>${state.sqlAttempted.length} / ${DATA.sql.length}</strong><span>SQL questions checked</span></div>`;
+    $("libraryList").querySelectorAll("[data-question-status]").forEach((label) => {
+      label.textContent = libraryStatus(label.closest("[data-library-id]").dataset.libraryId);
+    });
   }
 
-  function showView(name) {
+  function showView(name, updateAddress = true) {
+    currentView = name;
+    $("main-content").dataset.practiceView = name;
     document.querySelectorAll("[data-view-panel]").forEach((panel) => {
       panel.classList.toggle("is-visible", panel.dataset.viewPanel === name);
     });
@@ -80,7 +61,33 @@
     });
     if (name === "library") renderLibrary();
     if (name === "sql") renderSql();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (updateAddress) {
+      syncAddress("push");
+      $("view-" + name).querySelector("h1")?.focus({preventScroll:true});
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function syncAddress(mode) {
+    const url = new URL(location.href);
+    if (currentView === "library") {
+      url.hash = librarySelected ? `question/${librarySelected}` : "library";
+      for (const [param, control] of bankFilters) {
+        const value = $(control).value;
+        if (value && value !== "all") url.searchParams.set(param, value);
+        else url.searchParams.delete(param);
+      }
+    } else if (currentView === "sql") url.hash = SQL_ROUTE_PREFIX + DATA.sql[sqlIndex].id;
+    else url.hash = currentView;
+    if (url.href !== location.href) {
+      // A fragment-only history update works on both GitHub Pages and file://.
+      const href = url.search === location.search ? url.hash : url.href;
+      try { history[mode + "State"](null, "", href); }
+      catch {
+        // Some browsers prohibit changing a file URL's query. The question stays shareable.
+        if (url.hash !== location.hash) history[mode + "State"](null, "", url.hash);
+      }
+    }
   }
 
   function humanType(type) {
@@ -104,6 +111,11 @@
     });
   }
 
+  const bankFilters = [
+    ["bank-q", "librarySearch"], ["bank-type", "libraryType"],
+    ["bank-session", "librarySession"], ["chapter", "libraryChapter"],
+  ];
+
   function filteredPractice() {
     const query = $("librarySearch").value.trim().toLowerCase();
     const type = $("libraryType").value;
@@ -121,12 +133,11 @@
   function renderLibrary() {
     const items = filteredPractice();
     if (!items.some((item) => item.id === librarySelected)) librarySelected = items[0]?.id || "";
-    const reviewed = reviewedSet();
     $("libraryCount").textContent = `${items.length} item${items.length === 1 ? "" : "s"}`;
     $("libraryList").innerHTML = items.length ? items.map((item) => `
-      <button class="question-row ${item.id === librarySelected ? "is-active" : ""} ${reviewed.has(item.id) ? "is-reviewed" : ""}" data-library-id="${item.id}">
-        <strong>${escapeHtml(item.id)}</strong><span class="reviewed-dot" aria-label="${reviewed.has(item.id) ? "Reviewed" : "Not reviewed"}"></span>
-        <small>${escapeHtml(item.session)} · ${escapeHtml(humanType(item.type))}</small><small>${item.marks} marks</small>
+      <button type="button" class="question-row ${item.id === librarySelected ? "is-active" : ""}" data-library-id="${item.id}" aria-current="${item.id === librarySelected ? "true" : "false"}">
+        <strong>${escapeHtml(item.id)}</strong><small>${item.marks} marks</small>
+        <small>${escapeHtml(humanType(item.type))}</small><small class="question-status" data-question-status>${libraryStatus(item.id)}</small>
       </button>`).join("") : `<div class="empty-state">No questions match these filters.</div>`;
     renderLibraryDetail();
   }
@@ -139,18 +150,43 @@
     }
     $("libraryDetail").innerHTML = `
       <span class="detail-meta">${escapeHtml(item.id)}</span>
-      <h2>${escapeHtml(item.topic)}</h2>
-      <p class="topic-line">${escapeHtml(item.session)} · Chapter ${item.chapters.join(", ")} · ${item.marks} marks</p>
-      ${item.context ? `<details class="case-context" open><summary>Case information</summary><pre>${escapeHtml(item.context)}</pre></details>` : ""}
+      <h2 id="bankQuestionTitle" tabindex="-1">${escapeHtml(item.topic)}</h2>
+      <p class="topic-line">${escapeHtml(item.session)} · ${item.chapters.length === 1 ? "Chapter" : "Chapters"} ${item.chapters.join(", ")} · ${item.marks} marks</p>
       <div class="prompt-box">${escapeHtml(item.prompt)}</div>
-      <button class="primary-button" id="revealLibraryAnswer" type="button" aria-expanded="false">Reveal model response</button>
+      <div class="exam-source-links">${examQuestionLink(item.id)}</div>
+      ${item.context ? `<details class="case-context"><summary>Case information</summary><pre>${escapeHtml(item.context)}</pre></details>` : ""}
+      <button class="primary-button" id="revealLibraryAnswer" type="button" aria-expanded="false" aria-controls="libraryAnswer">Reveal model response</button>
       <div class="answer-panel is-hidden" id="libraryAnswer"><strong>Model response or marking checklist</strong><pre>${escapeHtml(item.answer)}</pre></div>`;
     $("revealLibraryAnswer").addEventListener("click", () => {
       const nowHidden = $("libraryAnswer").classList.toggle("is-hidden");
       $("revealLibraryAnswer").textContent = nowHidden ? "Reveal model response" : "Hide model response";
       $("revealLibraryAnswer").setAttribute("aria-expanded", String(!nowHidden));
-      if (!nowHidden) addUnique("reviewed", item.id);
+      if (!nowHidden) {
+        addUnique("reviewed", item.id);
+        const tool = DATA.sql.some((entry) => entry.id === item.id) ? "sql"
+          : /^(JULY25|JULY26)-Q3-C$/.test(item.id) ? "normalization" : "practice";
+        study.recordHelp(tool,item.id,`${item.session} · ${exams.ref(item.id)}`,"Practice model viewed");
+      }
     });
+  }
+
+  function examLink(id) {
+    const paper = exams.byId(id.split("-")[0]);
+    const incoming = new URLSearchParams(location.search);
+    const original = incoming.get("exam");
+    const returnHref = DATA.practice.some((item) => item.id === original) ? exams.backToExam(original,incoming) : "";
+    const viewHref = paper ? "../index.html" + exams.route(paper,id) : "../index.html#exams";
+    return {
+      label: returnHref ? "Return to exam question" : "View exam question",
+      href: returnHref || viewHref,
+      currentHref: returnHref && original !== id ? viewHref : "",
+    };
+  }
+
+  function examQuestionLink(id) {
+    const {label,href,currentHref} = examLink(id);
+    return `<a class="source-paper-link" href="${escapeHtml(href)}">${label}</a>`
+      + (currentHref ? ` <a class="source-paper-link" href="${escapeHtml(currentHref)}">View this exam question</a>` : "");
   }
 
   function stripSqlComments(text) {
@@ -261,9 +297,72 @@
     $("sqlSession").value = item.session;
     const sessionItems = DATA.sql.filter((candidate) => candidate.session === item.session);
     $("sqlQuestionList").innerHTML = sessionItems.map((candidate) => `
-      <button class="compact-item ${candidate.id === item.id ? "is-active" : ""}" data-sql-id="${candidate.id}">
-        <strong>${escapeHtml(candidate.id.split("-").slice(-1)[0])}</strong><small>${candidate.marks} marks</small>
+      <button type="button" class="compact-item ${candidate.id === item.id ? "is-active" : ""}" data-sql-id="${candidate.id}" aria-current="${candidate.id === item.id ? "true" : "false"}">
+        <strong>${exams.ref(candidate.id)}</strong><small>${candidate.marks} marks</small>
       </button>`).join("");
+  }
+
+  function setDraftStatus(message, isWarning = false) {
+    const status = $("sqlDraftStatus");
+    if (status.textContent !== message) status.textContent = message;
+    status.classList.toggle("is-warning", isWarning);
+    $("copyDraft").hidden = !isWarning || !$("sqlEditor").value.trim();
+    $("finishSqlDraft").hidden = isWarning || !$("sqlEditor").value.trim()
+      || window.ICT450_HUB_RESUME?.sqlIsFinished(DATA.sql[sqlIndex].id);
+  }
+
+  function restoreSqlDraft(id) {
+    if (unsavedDrafts.has(id)) {
+      $("sqlEditor").value = unsavedDrafts.get(id);
+      setDraftStatus("This draft is available in this tab. Copy it before reloading or closing the page.", true);
+      return;
+    }
+    try {
+      const draft = window.ICT450_STUDY.getItem(DRAFT_KEY_PREFIX + id);
+      $("sqlEditor").value = draft ?? "";
+      const finished = draft && window.ICT450_HUB_RESUME?.sqlIsFinished(id);
+      setDraftStatus(finished ? "Draft marked finished. Edit it to continue." : draft
+        ? "Draft saved in this browser." : "Your SQL draft saves in this browser as you type.");
+    } catch {
+      $("sqlEditor").value = "";
+      setDraftStatus("Browser storage is unavailable. Copy your SQL before reloading or closing the page.", true);
+    }
+  }
+
+  function saveSqlDraft() {
+    const id = DATA.sql[sqlIndex].id;
+    const draft = $("sqlEditor").value;
+    try {
+      const key = DRAFT_KEY_PREFIX + id;
+      if (draft) window.ICT450_STUDY.setItem(key, draft);
+      else window.ICT450_STUDY.removeItem(key);
+      unsavedDrafts.delete(id);
+      window.ICT450_HUB_RESUME?.noteSqlActivity(id, false, location.search);
+      setDraftStatus(draft ? "Draft saved in this browser." : "Draft cleared for this question.");
+    } catch {
+      unsavedDrafts.set(id, draft);
+      setDraftStatus("This edit could not be saved. Copy your SQL before reloading or closing the page.", true);
+    }
+  }
+
+  const sqlModelTokens = /(--[^\r\n]*|\/\*[\s\S]*?\*\/)|(\[[^\]]*\])|('(?:''|[^'])*'|"(?:""|[^"])*"|#[^#\r\n]*#)|(\b(?:SELECT|INSERT|INTO|VALUES|UPDATE|SET|DELETE|CREATE|ALTER|DROP|TABLE|COLUMN|ADD|CONSTRAINT|PRIMARY|FOREIGN|KEY|REFERENCES|UNIQUE|AS|FROM|WHERE|HAVING|GROUP|ORDER|BY|ON|INNER|LEFT|RIGHT|JOIN|DISTINCT|NOT|NULL|IS|AND|OR|LIKE|BETWEEN|IN|COUNT|SUM|AVG|MIN|MAX|EXISTS|ASC|DESC|COUNTER|AUTOINCREMENT|TEXT|VARCHAR|CHAR|LONG|INTEGER|INT|NUMBER|DOUBLE|DATETIME|DATE|CURRENCY|BIT|YESNO|TRUE|FALSE)\b)/gi;
+
+  function highlightModel(sql) {
+    let end = 0;
+    const result = document.createDocumentFragment();
+    for (const match of sql.matchAll(sqlModelTokens)) {
+      result.append(sql.slice(end, match.index));
+      if (match[2]) result.append(match[0]);
+      else {
+        const token = document.createElement("span");
+        token.className = match[1] ? "sql-comment" : match[3] ? "sql-literal" : "sql-keyword";
+        token.textContent = match[0];
+        result.append(token);
+      }
+      end = match.index + match[0].length;
+    }
+    result.append(sql.slice(end));
+    $("sqlModelCode").replaceChildren(result);
   }
 
   function renderSql() {
@@ -271,21 +370,28 @@
     if (!item) return;
     renderSqlMenu();
     $("sqlPosition").textContent = `${sqlIndex + 1} / ${DATA.sql.length}`;
-    $("sqlId").textContent = `${item.id} · ${item.session}`;
+    $("sqlId").textContent = `${item.session} · ${exams.ref(item.id)}`;
+    $("sqlId").dataset.questionId = item.id;
     $("sqlPrompt").textContent = item.prompt;
     $("sqlMarks").textContent = `${item.marks} marks`;
-    $("sqlPaperLink").href = EXAM_PAPERS[item.session] || "#";
-    $("sqlPaperLink").classList.toggle("is-hidden", !EXAM_PAPERS[item.session]);
+    const paper = exams.byId(item.id.split("-")[0]);
+    $("sqlPaperLink").href = paper ? exams.pdf(paper,4,"../") : "#";
+    $("sqlPaperLink").classList.toggle("is-hidden", !paper);
+    const examQuestion = examLink(item.id);
+    $("sqlExamLink").href = examQuestion.href;
+    $("sqlExamLink").textContent = examQuestion.label;
+    $("sqlCurrentExamLink").hidden = !examQuestion.currentHref;
+    $("sqlCurrentExamLink").href = examQuestion.currentHref || "#";
     $("sqlContextText").textContent = item.context || "";
-    $("sqlContext").classList.toggle("is-hidden", !item.context);
-    $("sqlContext").open = true;
-    $("sqlEditor").value = "";
+    $("sqlContextText").hidden = !item.context;
+    restoreSqlDraft(item.id);
     $("sqlFeedback").className = "feedback-panel";
-    $("sqlFeedback").innerHTML = `<strong>Ready when you are.</strong><p>The checker will examine the structure of your attempt.</p>`;
+    $("sqlFeedback").replaceChildren();
     $("sqlModel").classList.add("is-hidden");
     $("revealSql").textContent = "Reveal model";
     $("revealSql").setAttribute("aria-expanded", "false");
-    $("sqlModelCode").textContent = item.modelSql;
+    $("copySql").textContent = "Copy";
+    highlightModel(item.modelSql);
     $("sqlModelNote").textContent = item.modelNote || "";
     $("sqlModelNote").classList.toggle("is-hidden", !item.modelNote);
     $("sqlPrev").disabled = sqlIndex === 0;
@@ -304,6 +410,8 @@
     const requirements = sqlRequirements(item.features, analyseSql(text));
     const passed = requirements.filter((entry) => entry.ok).length;
     const complete = passed === requirements.length;
+    study.recordAttempt("sql",item.id,`${item.session} · ${exams.ref(item.id)}`,
+      complete ? "SQL checked · Structure cues found" : "SQL checked · Review structure");
     $("sqlFeedback").className = `feedback-panel ${complete ? "is-review" : "is-warning"}`;
     $("sqlFeedback").innerHTML = `
       <strong>${complete ? "Structural cues found — answer not verified." : `${passed} of ${requirements.length} structural cues found — review your SQL.`}</strong>
@@ -312,41 +420,110 @@
   }
 
   function bindEvents() {
+    document.querySelector(".skip-link").addEventListener("click", (event) => {
+      event.preventDefault();
+      $("main-content").focus();
+    });
+    window.addEventListener("popstate", openAddress);
+    window.addEventListener("storage", (event) => {
+      if (practiceHistory.isHistoryKey(event.key)) updateProgress();
+    });
+    window.addEventListener("pageshow", updateProgress);
     document.querySelectorAll(".nav-button").forEach((button) => button.addEventListener("click", () => showView(button.dataset.view)));
     document.querySelectorAll("[data-go]").forEach((button) => button.addEventListener("click", () => showView(button.dataset.go)));
-    ["librarySearch", "libraryType", "librarySession", "libraryChapter"].forEach((id) => $(id).addEventListener(id === "librarySearch" ? "input" : "change", renderLibrary));
+    bankFilters.forEach(([,id]) => $(id).addEventListener(id === "librarySearch" ? "input" : "change", () => {
+      renderLibrary();
+      syncAddress("replace");
+    }));
     $("libraryList").addEventListener("click", (event) => {
       const button = event.target.closest("[data-library-id]");
       if (!button) return;
       librarySelected = button.dataset.libraryId;
       renderLibrary();
+      syncAddress("push");
+      if (matchMedia("(max-width: 899px)").matches) {
+        $("bankPicker").open = false;
+        $("bankQuestionTitle")?.focus();
+      } else {
+        $("libraryList").querySelector(`[data-library-id="${librarySelected}"]`)?.focus({preventScroll:true});
+      }
     });
+
+    function selectSql(index) {
+      if (index < 0 || index >= DATA.sql.length || index === sqlIndex) return;
+      sqlIndex = index;
+      renderSql();
+      syncAddress("push");
+    }
 
     $("sqlSession").addEventListener("change", () => {
       const index = DATA.sql.findIndex((item) => item.session === $("sqlSession").value);
-      if (index >= 0) { sqlIndex = index; renderSql(); }
+      selectSql(index);
     });
     $("sqlQuestionList").addEventListener("click", (event) => {
       const button = event.target.closest("[data-sql-id]");
       if (!button) return;
       const index = DATA.sql.findIndex((item) => item.id === button.dataset.sqlId);
-      if (index >= 0) { sqlIndex = index; renderSql(); }
+      selectSql(index);
+      if (matchMedia("(max-width: 899px)").matches) {
+        $("sqlPicker").open = false;
+        $("sqlPrompt").focus();
+      } else $("sqlQuestionList").querySelector('[aria-current="true"]')?.focus({preventScroll:true});
     });
-    $("sqlPrev").addEventListener("click", () => { if (sqlIndex > 0) { sqlIndex -= 1; renderSql(); } });
-    $("sqlNext").addEventListener("click", () => { if (sqlIndex < DATA.sql.length - 1) { sqlIndex += 1; renderSql(); } });
+    $("sqlPrev").addEventListener("click", () => selectSql(sqlIndex - 1));
+    $("sqlNext").addEventListener("click", () => selectSql(sqlIndex + 1));
     $("checkSql").addEventListener("click", checkCurrentSql);
-    $("insertSkeleton").addEventListener("click", () => { $("sqlEditor").value = skeletonFor(DATA.sql[sqlIndex]); $("sqlEditor").focus(); });
-    $("clearSql").addEventListener("click", () => { $("sqlEditor").value = ""; $("sqlEditor").focus(); });
+    $("sqlEditor").addEventListener("input", saveSqlDraft);
+    $("copyDraft").addEventListener("click", async () => {
+      const editor = $("sqlEditor");
+      try {
+        await navigator.clipboard.writeText(editor.value);
+        setDraftStatus("Draft copied. Saving is still unavailable in this browser.", true);
+      } catch {
+        editor.focus();
+        editor.select();
+      }
+    });
+    $("finishSqlDraft").addEventListener("click", () => {
+      const item = DATA.sql[sqlIndex];
+      if (window.ICT450_HUB_RESUME?.noteSqlActivity(item.id, true, location.search)) {
+        setDraftStatus("Draft marked finished. Edit it to continue.");
+        $("sqlEditor").focus();
+      } else {
+        setDraftStatus("This draft could not be marked finished. Your SQL is still in the editor.", true);
+      }
+    });
+    $("insertSkeleton").addEventListener("click", () => {
+      const editor = $("sqlEditor");
+      if (editor.value && !window.confirm("Replace this question’s SQL draft with the skeleton?")) return;
+      const item = DATA.sql[sqlIndex];
+      editor.value = skeletonFor(item);
+      study.recordHelp("sql",item.id,`${item.session} · ${exams.ref(item.id)}`,"SQL skeleton used");
+      saveSqlDraft();
+      editor.focus();
+    });
+    $("clearSql").addEventListener("click", () => {
+      const editor = $("sqlEditor");
+      if (!editor.value || !window.confirm("Clear the saved SQL draft for this question?")) return;
+      editor.value = "";
+      saveSqlDraft();
+      editor.focus();
+    });
     $("revealSql").addEventListener("click", () => {
       const item = DATA.sql[sqlIndex];
       const nowHidden = $("sqlModel").classList.toggle("is-hidden");
       $("revealSql").textContent = nowHidden ? "Reveal model" : "Hide model";
       $("revealSql").setAttribute("aria-expanded", String(!nowHidden));
-      if (!nowHidden) addUnique("reviewed", item.id);
+      if (!nowHidden) {
+        addUnique("reviewed", item.id);
+        study.recordHelp("sql",item.id,`${item.session} · ${exams.ref(item.id)}`,"SQL model viewed");
+      }
     });
     $("copySql").addEventListener("click", async () => {
+      const item = DATA.sql[sqlIndex];
       try {
-        await navigator.clipboard.writeText(DATA.sql[sqlIndex].modelSql);
+        await navigator.clipboard.writeText(item.modelSql);
+        study.recordHelp("sql",item.id,`${item.session} · ${exams.ref(item.id)}`,"SQL model copied");
         $("copySql").textContent = "Copied";
       } catch {
         $("copySql").textContent = "Select and copy";
@@ -355,24 +532,63 @@
 
     $("progressButton").addEventListener("click", () => $("progressDialog").showModal());
     $("resetProgress").addEventListener("click", () => {
-      if (!window.confirm("Reset all locally saved ICT450 practice progress on this device?")) return;
-      state = { reviewed: [], sqlAttempted: [] };
-      try { localStorage.removeItem(STORAGE_KEY); } catch { /* storage may be unavailable */ }
+      if (!window.confirm("Reset Practice Studio review and SQL check history in this browser? Your SQL drafts will be kept.")) return;
+      practiceHistory.reset();
+      study.clearHistory(["practice","sql"]);
       updateProgress();
       $("progressDialog").close();
       renderLibrary();
     });
   }
 
+  function openAddress() {
+    const params = new URLSearchParams(location.search);
+    for (const [param, control] of bankFilters) {
+      const field = $(control);
+      const value = params.get(param);
+      if (field.tagName === "SELECT") {
+        field.value = [...field.options].some((option) => option.value === value) ? value : "all";
+      } else field.value = value || "";
+    }
+    const requestedQuestion = location.hash.startsWith(SQL_ROUTE_PREFIX)
+      ? DATA.sql.findIndex((item) => SQL_ROUTE_PREFIX + item.id === location.hash)
+      : -1;
+    if (requestedQuestion >= 0) {
+      sqlIndex = requestedQuestion;
+      showView("sql", false);
+    } else if (location.hash === "#sql" && DATA.sql.length) {
+      showView("sql", false);
+      syncAddress("replace");
+    } else if (location.hash === "#erd") {
+      showView("erd", false);
+    } else {
+      const question = DATA.practice.find((item) => location.hash === `#question/${item.id}`);
+      const chapter = new URLSearchParams(location.search).get("chapter");
+      if (question) {
+        librarySelected = question.id;
+        showView("library", false);
+      } else if (location.hash === "#library" || (!location.hash && chapter && $("libraryChapter").value !== "all")) {
+        showView("library", false);
+      } else showView("home", false);
+    }
+  }
+
   function init() {
     $("metricPractice").textContent = DATA.meta.practiceCount;
     $("metricSql").textContent = DATA.meta.sqlCount;
-    $("metricErd").textContent = "8";
+    const wide = matchMedia("(min-width: 900px)");
+    const updatePickers = ({matches}) => {
+      $("bankFilters").open = matches;
+      $("bankPicker").open = matches;
+      $("sqlPicker").open = matches;
+    };
+    updatePickers(wide);
+    wide.addEventListener("change",updatePickers);
     populateFilters();
     bindEvents();
     updateProgress();
     renderLibrary();
-    renderSql();
+    openAddress();
   }
 
   init();

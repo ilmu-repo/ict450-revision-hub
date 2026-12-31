@@ -5,7 +5,6 @@
     if (!config) {
         throw new Error("CHEN_EXERCISE configuration is missing.");
     }
-    const instructorMode = window.INSTRUCTOR_ANSWER_VIEW === true;
 
     const typeLabels = {
         entity: "Entities",
@@ -37,7 +36,9 @@
         checked: false
     };
 
-    const storageKey = `ict450-chen-${config.id}-${config.version || "v1"}${instructorMode ? "-instructor" : ""}`;
+    const storageKey = `ict450-chen-${config.id}-${config.version || "v1"}`;
+    const study = window.ICT450_STUDY;
+    const titleText = document.querySelector("h1")?.textContent.trim() || "Chen exercise";
     const slotsById = new Map(config.slots.map((slot) => [slot.id, slot]));
 
     const bankRoot = document.getElementById("bank-groups");
@@ -74,24 +75,17 @@
     }
 
     function save() {
-        if (instructorMode) return;
         try {
-            localStorage.setItem(storageKey, JSON.stringify(state.placements));
+            window.ICT450_STUDY.setItem(storageKey, JSON.stringify(state.placements));
+            study.touchBoard(storageKey);
         } catch (error) {
             // The activity remains usable when local storage is unavailable.
         }
     }
 
     function restore() {
-        if (instructorMode) {
-            for (const slot of config.slots) {
-                const value = Array.isArray(slot.expected) ? slot.expected[0] : slot.expected;
-                state.placements[slot.id] = { type: slot.type, value };
-            }
-            return;
-        }
         try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            const saved = JSON.parse(window.ICT450_STUDY.getItem(storageKey) || "{}");
             for (const [id, placement] of Object.entries(saved)) {
                 const slot = slotsById.get(id);
                 if (slot && placement && placement.type === slot.type) {
@@ -144,7 +138,6 @@
     }
 
     function place(id, item) {
-        if (instructorMode) return;
         const slot = slotsById.get(id);
         if (!slot || slot.type !== item.type) {
             announce(`That position accepts ${typeLabels[slot ? slot.type : "entity"].toLowerCase()}, not ${typeLabels[item.type].toLowerCase()}.`);
@@ -161,7 +154,6 @@
     }
 
     function removeActive() {
-        if (instructorMode) return;
         const id = state.activeSlotId;
         if (!id || !state.placements[id]) return;
         const label = slotsById.get(id).label;
@@ -177,7 +169,6 @@
     }
 
     function undo() {
-        if (instructorMode) return;
         if (!state.history.length) return;
         state.placements = state.history.pop();
         clearValidation();
@@ -189,7 +180,6 @@
     }
 
     function reset() {
-        if (instructorMode) return;
         if (Object.keys(state.placements).length && !window.confirm("Clear every item from this diagram?")) return;
         remember();
         state.placements = {};
@@ -234,6 +224,9 @@
 
         feedback.hidden = false;
         feedback.innerHTML = "";
+        if (Object.keys(state.placements).length) {
+            study.recordAttempt("erd",storageKey,titleText,missing.length || incorrect.length ? "Review placements" : "Diagram complete");
+        }
         const title = document.createElement("h3");
         const text = document.createElement("p");
 
@@ -362,10 +355,6 @@
             button.append(value, result);
 
             button.addEventListener("click", () => {
-                if (instructorMode) {
-                    announce(`${slot.label}: ${placement.value}.`);
-                    return;
-                }
                 if (state.selected) place(slot.id, state.selected);
                 else {
                     activateSlot(slot.id);
@@ -373,7 +362,6 @@
                 }
             });
             button.addEventListener("keydown", (event) => {
-                if (instructorMode) return;
                 if ((event.key === "Delete" || event.key === "Backspace") && state.placements[slot.id]) {
                     event.preventDefault();
                     activateSlot(slot.id);
@@ -409,19 +397,6 @@
         if (state.activeSlotId) activateSlot(state.activeSlotId);
     }
 
-    function applyInstructorMode() {
-        if (!instructorMode) return;
-        document.body.classList.add("instructor-answer-view");
-        const studioGrid = document.querySelector(".studio-grid");
-        if (studioGrid) studioGrid.classList.add("instructor-mode");
-        ["clear-selection-button", "remove-button", "undo-button", "reset-button", "check-button"].forEach((id) => {
-            const control = document.getElementById(id);
-            if (control) control.hidden = true;
-        });
-        feedback.hidden = false;
-        feedback.className = "feedback-panel success";
-        feedback.innerHTML = `<h3>Instructor answer diagram</h3><p>All ${config.slots.length} positions are completed using the reviewed model.</p>`;
-    }
 
     function escapeHtml(value) {
         return String(value).replace(/[&<>'"]/g, (character) => ({
@@ -480,7 +455,6 @@
     renderSlots();
     updateProgress();
     clearSelection();
-    applyInstructorMode();
     window.requestAnimationFrame(fitDiagram);
     undoButton.disabled = true;
     removeButton.disabled = true;

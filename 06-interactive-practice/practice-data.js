@@ -11,9 +11,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q1",
       "session": "February 2023",
       "chapters": [
-        1,
-        3,
-        4
+        1
       ],
       "topic": "Explain file/spreadsheet issues, relationship optionality and candidate/primary keys",
       "type": "theory_and_applied_interpretation",
@@ -27,8 +25,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q1",
       "session": "February 2023",
       "chapters": [
-        1,
-        3,
         4
       ],
       "topic": "Explain file/spreadsheet issues, relationship optionality and candidate/primary keys",
@@ -43,9 +39,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q1",
       "session": "February 2023",
       "chapters": [
-        1,
-        3,
-        4
+        1
       ],
       "topic": "Explain file/spreadsheet issues, relationship optionality and candidate/primary keys",
       "type": "theory_and_applied_interpretation",
@@ -59,9 +53,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q1",
       "session": "February 2023",
       "chapters": [
-        1,
-        3,
-        4
+        3
       ],
       "topic": "Explain file/spreadsheet issues, relationship optionality and candidate/primary keys",
       "type": "theory_and_applied_interpretation",
@@ -76,9 +68,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q2",
       "session": "February 2023",
       "chapters": [
-        3,
-        6,
-        8
+        6
       ],
       "topic": "Explain DBLC initial study and mobile limitations; diagnose invalid field values",
       "type": "theory_and_applied_interpretation",
@@ -92,8 +82,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q2",
       "session": "February 2023",
       "chapters": [
-        3,
-        6,
         8
       ],
       "topic": "Explain DBLC initial study and mobile limitations; diagnose invalid field values",
@@ -108,9 +96,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB23-Q2",
       "session": "February 2023",
       "chapters": [
-        3,
-        6,
-        8
+        3
       ],
       "topic": "Explain DBLC initial study and mobile limitations; diagnose invalid field values",
       "type": "theory_and_applied_interpretation",
@@ -222,7 +208,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list the names of riders who have made at least one delivery.",
-      "answer": "Access SQL using explicit JOIN\nSELECT DISTINCT R.RiderName\nFROM RIDER AS R\nINNER JOIN DELIVERY AS D ON R.RiderID = D.RiderID;\nAlternative Access SQL\nSELECT DISTINCT R.RiderName\nFROM RIDER R, DELIVERY D\nWHERE R.RiderID = D.RiderID;",
+      "answer": "Access SQL - model answer\nSELECT R.RiderName\nFROM RIDER AS R\nINNER JOIN DELIVERY AS D ON R.RiderID = D.RiderID\nGROUP BY R.RiderID, R.RiderName;\n\nGroup by rider ID as well as name. Each rider appears once even if two riders share a name.\n\nAlternative Access SQL\nSELECT R.RiderName\nFROM RIDER R, DELIVERY D\nWHERE R.RiderID = D.RiderID\nGROUP BY R.RiderID, R.RiderName;",
       "context": "Ninja Package relational schema:\nRIDER (RiderID, RiderName, StartDate, HpNum)\nCUSTOMER (ICNum, CustName, CustPhone, CustAddress)\nDELIVERY (PackageID, DateDeliver, RiderID, ICNum, Status)\nStatus is either delivered or unsuccessful."
     },
     {
@@ -245,9 +231,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q1",
       "session": "July 2023",
       "chapters": [
-        1,
-        2,
-        3
+        1
       ],
       "topic": "Explain file limitations, data-model building blocks and relational-table violations",
       "type": "theory_and_applied_interpretation",
@@ -261,9 +245,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q1",
       "session": "July 2023",
       "chapters": [
-        1,
-        2,
-        3
+        2
       ],
       "topic": "Explain file limitations, data-model building blocks and relational-table violations",
       "type": "theory_and_applied_interpretation",
@@ -277,8 +259,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q1",
       "session": "July 2023",
       "chapters": [
-        1,
-        2,
         3
       ],
       "topic": "Explain file limitations, data-model building blocks and relational-table violations",
@@ -294,8 +274,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q1",
       "session": "July 2023",
       "chapters": [
-        1,
-        2,
         3
       ],
       "topic": "Explain file limitations, data-model building blocks and relational-table violations",
@@ -311,9 +289,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q2",
       "session": "July 2023",
       "chapters": [
-        1,
-        6,
-        8
+        6
       ],
       "topic": "Explain database-design activities, mobile-database adoption and data structure",
       "type": "theory_and_applied_interpretation",
@@ -327,8 +303,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q2",
       "session": "July 2023",
       "chapters": [
-        1,
-        6,
         8
       ],
       "topic": "Explain database-design activities, mobile-database adoption and data structure",
@@ -343,8 +317,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY23-Q2",
       "session": "July 2023",
       "chapters": [
-        1,
-        6,
         8
       ],
       "topic": "Explain database-design activities, mobile-database adoption and data structure",
@@ -456,7 +428,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list officers who manage housing loans and belong to the Finance department.",
-      "answer": "Access SQL using explicit JOIN\nSELECT DISTINCT O.StaffName\nFROM (OFFICER AS O\nINNER JOIN DEPARTMENT AS D ON O.DeptID = D.DeptID)\nINNER JOIN LOAN AS L ON O.StaffID = L.StaffID\nWHERE L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance';\nAlternative Access SQL\nSELECT DISTINCT O.StaffName\nFROM OFFICER O, DEPARTMENT D, LOAN L\nWHERE O.DeptID = D.DeptID\nAND O.StaffID = L.StaffID\nAND L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance';",
+      "answer": "Access SQL - model answer\nSELECT O.StaffName\nFROM (OFFICER AS O\nINNER JOIN DEPARTMENT AS D ON O.DeptID = D.DeptID)\nINNER JOIN LOAN AS L ON O.StaffID = L.StaffID\nWHERE L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance'\nGROUP BY O.StaffID, O.StaffName;\n\nGroup by staff ID and name to list each qualifying officer once, including officers who share a name.\n\nAlternative Access SQL\nSELECT O.StaffName\nFROM OFFICER O, DEPARTMENT D, LOAN L\nWHERE O.DeptID = D.DeptID\nAND O.StaffID = L.StaffID\nAND L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance'\nGROUP BY O.StaffID, O.StaffName;",
       "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)"
     },
     {
@@ -471,7 +443,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the total loan amount for each loan type.",
-      "answer": "Access SQL using explicit JOIN\nSELECT L.LoanType, Sum(A.LoanTotal) AS [Total Loan]\nFROM LOAN AS L\nINNER JOIN APPLYLOAN AS A ON L.LoanID = A.LoanID\nGROUP BY L.LoanType;\nAlternative Access SQL\nSELECT L.LoanType,\nSum(A.LoanTotal) AS [Total Loan]\nFROM LOAN L, APPLYLOAN A\nWHERE L.LoanID = A.LoanID\nGROUP BY L.LoanType;\nTip: SQL is marked line by line. Even if unsure, write at least one correct line. Start with\nSELECT/CREATE/UPDATE, then add FROM, WHERE/JOIN, GROUP BY, HAVING, or ORDER BY. Each correct\nline can earn a mark; never leave SQL blank.",
+      "answer": "Access SQL - model answer\nSELECT L.LoanType,\nIIf(Count(A.LoanID) = 0, 0, Sum(A.LoanTotal)) AS [Total Loan]\nFROM LOAN AS L\nLEFT JOIN APPLYLOAN AS A ON L.LoanID = A.LoanID\nGROUP BY L.LoanType;\n\nLEFT JOIN retains loan types with no applications. The total for such a type is zero.",
       "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)"
     },
     {
@@ -479,9 +451,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q1",
       "session": "January 2024",
       "chapters": [
-        1,
-        4,
-        6
+        1
       ],
       "topic": "Explain data/database, inconsistency, relationship redesign and maintenance",
       "type": "theory_and_applied_interpretation",
@@ -495,9 +465,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q1",
       "session": "January 2024",
       "chapters": [
-        1,
-        4,
-        6
+        1
       ],
       "topic": "Explain data/database, inconsistency, relationship redesign and maintenance",
       "type": "theory_and_applied_interpretation",
@@ -511,9 +479,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q1",
       "session": "January 2024",
       "chapters": [
-        1,
-        4,
-        6
+        4
       ],
       "topic": "Explain data/database, inconsistency, relationship redesign and maintenance",
       "type": "theory_and_applied_interpretation",
@@ -528,8 +494,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q1",
       "session": "January 2024",
       "chapters": [
-        1,
-        4,
         6
       ],
       "topic": "Explain data/database, inconsistency, relationship redesign and maintenance",
@@ -544,10 +508,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q2",
       "session": "January 2024",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        2
       ],
       "topic": "Explain conceptual models, integrity, design stages and Big Data reliance",
       "type": "theory_and_applied_interpretation",
@@ -561,10 +522,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q2",
       "session": "January 2024",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        3
       ],
       "topic": "Explain conceptual models, integrity, design stages and Big Data reliance",
       "type": "theory_and_applied_interpretation",
@@ -579,10 +537,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q2",
       "session": "January 2024",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        6
       ],
       "topic": "Explain conceptual models, integrity, design stages and Big Data reliance",
       "type": "theory_and_applied_interpretation",
@@ -597,9 +552,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JAN24-Q2",
       "session": "January 2024",
       "chapters": [
-        2,
-        3,
-        6,
         8
       ],
       "topic": "Explain conceptual models, integrity, design stages and Big Data reliance",
@@ -711,7 +663,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list reviewers who have submitted more than two reviews.",
-      "answer": "Access SQL using explicit JOIN\nSELECT R.ReviewerName, Count(V.ReviewID) AS [Total Reviews]\nFROM REVIEWER AS R\nINNER JOIN REVIEW AS V ON R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;\nAlternative Access SQL\nSELECT R.ReviewerName,\nCount(V.ReviewID) AS [Total Reviews]\nFROM REVIEWER R, REVIEW V\nWHERE R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;",
+      "answer": "Access SQL - model answer\nSELECT R.ReviewerName\nFROM REVIEWER AS R\nINNER JOIN REVIEW AS V ON R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;\n\nAlternative Access SQL\nSELECT R.ReviewerName\nFROM REVIEWER R, REVIEW V\nWHERE R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;",
       "context": "Movie database relational schema (* denotes a foreign key):\nMOVIE (MovieID, MovieName, Genre, DateRelease, NetProfit, DirectorID*)\nDIRECTOR (DirectorID, DirectorName, Nationality)\nREVIEW (ReviewID, Description, MovieID*, ReviewerID*)\nREVIEWER (ReviewerID, ReviewerName)"
     },
     {
@@ -734,9 +686,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q1",
       "session": "July 2024",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain DBMS functions/applications, diagnose table problems and compare design locations",
       "type": "theory_and_applied_interpretation",
@@ -750,9 +700,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q1",
       "session": "July 2024",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain DBMS functions/applications, diagnose table problems and compare design locations",
       "type": "theory_and_applied_interpretation",
@@ -766,9 +714,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q1",
       "session": "July 2024",
       "chapters": [
-        1,
-        3,
-        6
+        3
       ],
       "topic": "Explain DBMS functions/applications, diagnose table problems and compare design locations",
       "type": "theory_and_applied_interpretation",
@@ -783,8 +729,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q1",
       "session": "July 2024",
       "chapters": [
-        1,
-        3,
         6
       ],
       "topic": "Explain DBMS functions/applications, diagnose table problems and compare design locations",
@@ -799,9 +743,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q2",
       "session": "July 2024",
       "chapters": [
-        2,
-        4,
-        8
+        2
       ],
       "topic": "Match data models, derive business rules, and explain security and multimedia challenges",
       "type": "theory_and_applied_interpretation",
@@ -816,9 +758,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q2",
       "session": "July 2024",
       "chapters": [
-        2,
-        4,
-        8
+        4
       ],
       "topic": "Match data models, derive business rules, and explain security and multimedia challenges",
       "type": "theory_and_applied_interpretation",
@@ -833,9 +773,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q2",
       "session": "July 2024",
       "chapters": [
-        2,
-        4,
-        8
+        6
       ],
       "topic": "Match data models, derive business rules, and explain security and multimedia challenges",
       "type": "theory_and_applied_interpretation",
@@ -849,8 +787,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY24-Q2",
       "session": "July 2024",
       "chapters": [
-        2,
-        4,
         8
       ],
       "topic": "Match data models, derive business rules, and explain security and multimedia challenges",
@@ -917,7 +853,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of candidates for each faculty.",
-      "answer": "Access SQL using explicit JOIN\nSELECT F.FacultyID, F.FacultyName,\nCount(C.CandidateID) AS [Total Candidates]\nFROM (FACULTY AS F\nINNER JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nINNER JOIN CANDIDATE AS C ON S.StudentID = C.StudentID\nGROUP BY F.FacultyID, F.FacultyName;\nAlternative Access SQL\nSELECT F.FacultyID, F.FacultyName,\nCount(C.CandidateID) AS [Total Candidates]\nFROM FACULTY F, STUDENT S, CANDIDATE C\nWHERE F.FacultyID = S.FacultyID\nAND S.StudentID = C.StudentID\nGROUP BY F.FacultyID, F.FacultyName;",
+      "answer": "Access SQL - model answer\nSELECT F.FacultyID, F.FacultyName,\nCount(C.CandidateID) AS [Total Candidates]\nFROM (FACULTY AS F\nLEFT JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nLEFT JOIN CANDIDATE AS C ON S.StudentID = C.StudentID\nGROUP BY F.FacultyID, F.FacultyName;\n\nCount CandidateID so faculties without candidates appear with a total of zero.",
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
     },
     {
@@ -932,7 +868,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display students who have not voted for any candidate.",
-      "answer": "Access SQL using explicit JOIN\nSELECT S.*\nFROM STUDENT AS S\nLEFT JOIN VOTING AS V ON S.StudentID = V.StudID\nWHERE V.VotingID IS NULL;\nAlternative Access SQL\nSELECT S.*\nFROM STUDENT S\nWHERE S.StudentID NOT IN\n(SELECT StudID\nFROM VOTING);",
+      "answer": "Access SQL - model answer\nSELECT S.*\nFROM STUDENT AS S\nWHERE NOT EXISTS (\n    SELECT *\n    FROM VOTING AS V\n    INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n    WHERE V.StudID = S.StudentID\n);\n\nA student with a VOTING record but no candidate selection still belongs in the result.",
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
     },
     {
@@ -947,7 +883,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of voters for each faculty.",
-      "answer": "Access SQL using explicit JOIN\nSELECT F.FacultyID, F.FacultyName,\nCount(V.VotingID) AS [Total Voters]\nFROM (FACULTY AS F\nINNER JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nINNER JOIN VOTING AS V ON S.StudentID = V.StudID\nGROUP BY F.FacultyID, F.FacultyName;\nAlternative Access SQL\nSELECT F.FacultyID, F.FacultyName,\nCount(V.VotingID) AS [Total Voters]\nFROM FACULTY F, STUDENT S, VOTING V\nWHERE F.FacultyID = S.FacultyID\nAND S.StudentID = V.StudID\nGROUP BY F.FacultyID, F.FacultyName;",
+      "answer": "Access SQL - model answer\nSELECT F.FacultyID, F.FacultyName,\nCount(X.StudentID) AS [Total Voters]\nFROM FACULTY AS F\nLEFT JOIN (\n    SELECT DISTINCT S.FacultyID, S.StudentID\n    FROM (STUDENT AS S\n    INNER JOIN VOTING AS V ON S.StudentID = V.StudID)\n    INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n) AS X ON F.FacultyID = X.FacultyID\nGROUP BY F.FacultyID, F.FacultyName;\n\nCount each student who selected a candidate once. Faculties with no voters have a count of zero.",
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
     },
     {
@@ -962,7 +898,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display the full names of candidates with more than 500 votes.",
-      "answer": "Access SQL using explicit JOIN\nSELECT S.FirstName & ' ' & S.LastName AS [Candidate Name],\nCount(VD.VotingID) AS [Total Votes]\nFROM (CANDIDATE AS C\nINNER JOIN STUDENT AS S ON C.StudentID = S.StudentID)\nINNER JOIN VOTING_DETAILS AS VD ON C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;\nAlternative Access SQL\nSELECT S.FirstName & ' ' & S.LastName AS [Candidate Name],\nCount(VD.VotingID) AS [Total Votes]\nFROM CANDIDATE C, STUDENT S, VOTING_DETAILS VD\nWHERE C.StudentID = S.StudentID\nAND C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;",
+      "answer": "Access SQL - model answer\nSELECT S.FirstName & ' ' & S.LastName AS [Candidate Name]\nFROM (CANDIDATE AS C\nINNER JOIN STUDENT AS S ON C.StudentID = S.StudentID)\nINNER JOIN VOTING_DETAILS AS VD ON C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;\n\nAlternative Access SQL\nSELECT S.FirstName & ' ' & S.LastName AS [Candidate Name]\nFROM CANDIDATE C, STUDENT S, VOTING_DETAILS VD\nWHERE C.StudentID = S.StudentID\nAND C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;",
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
     },
     {
@@ -977,7 +913,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to count students who voted for exactly one candidate.",
-      "answer": "Access SQL using explicit JOIN\nSELECT Count(*) AS [Total Students]\nFROM (\nSELECT V.StudID\nFROM VOTING AS V\nINNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\nGROUP BY V.StudID\nHAVING Count(VD.CandidateID) = 1\n) AS X;\nAlternative Access SQL\n-- Query 1: identify students who selected exactly one candidate.\nSELECT V.StudID\nFROM VOTING V, VOTING_DETAILS VD\nWHERE V.VotingID = VD.VotingID\nGROUP BY V.StudID\nHAVING Count(VD.CandidateID) = 1;\n-- Save Query 1 as Q_OneCandidateVoters.\n-- Query 2: count the saved rows.\nSELECT Count(StudID) AS [Total Students]\nFROM Q_OneCandidateVoters;\nAccess note: Use the complete Access SQL answer shown above; a saved-query sequence is acceptable when it returns the same result.\nTip: SQL answers are marked line by line. Even when you are unsure, write at least one correct line.\nStart with SELECT (or CREATE/UPDATE), then add FROM, WHERE or JOIN, GROUP BY, HAVING, and\nORDER BY as far as you can. Each correct line may earn a mark, so do not leave the SQL answer blank.\nTechnical note: In Microsoft Access, LEFT JOIN plus IS NULL is suitable for finding records with no match.",
+      "answer": "Access SQL - model answer\nSELECT Count(*) AS [Total Students]\nFROM (\n    SELECT X.StudID\n    FROM (\n        SELECT DISTINCT V.StudID, VD.CandidateID\n        FROM VOTING AS V\n        INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n    ) AS X\n    GROUP BY X.StudID\n    HAVING Count(*) = 1\n) AS Y;\n\nFirst keep one row for each student and candidate pair. Then count the students who selected exactly one distinct candidate.",
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
     },
     {
@@ -985,9 +921,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q1",
       "session": "February 2025",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain data, spreadsheet differences, referential-integrity rules and design strategies",
       "type": "theory_and_applied_interpretation",
@@ -1001,9 +935,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q1",
       "session": "February 2025",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain data, spreadsheet differences, referential-integrity rules and design strategies",
       "type": "theory_and_applied_interpretation",
@@ -1017,9 +949,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q1",
       "session": "February 2025",
       "chapters": [
-        1,
-        3,
-        6
+        3
       ],
       "topic": "Explain data, spreadsheet differences, referential-integrity rules and design strategies",
       "type": "theory_and_applied_interpretation",
@@ -1033,8 +963,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q1",
       "session": "February 2025",
       "chapters": [
-        1,
-        3,
         6
       ],
       "topic": "Explain data, spreadsheet differences, referential-integrity rules and design strategies",
@@ -1049,10 +977,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q2",
       "session": "February 2025",
       "chapters": [
-        2,
-        4,
-        6,
-        8
+        2
       ],
       "topic": "Explain hierarchical-model limits, business-rule sources, backup and mobile marketing",
       "type": "theory_and_applied_interpretation",
@@ -1066,10 +991,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q2",
       "session": "February 2025",
       "chapters": [
-        2,
-        4,
-        6,
-        8
+        2
       ],
       "topic": "Explain hierarchical-model limits, business-rule sources, backup and mobile marketing",
       "type": "theory_and_applied_interpretation",
@@ -1083,10 +1005,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q2",
       "session": "February 2025",
       "chapters": [
-        2,
-        4,
-        6,
-        8
+        6
       ],
       "topic": "Explain hierarchical-model limits, business-rule sources, backup and mobile marketing",
       "type": "theory_and_applied_interpretation",
@@ -1100,9 +1019,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "FEB25-Q2",
       "session": "February 2025",
       "chapters": [
-        2,
-        4,
-        6,
         8
       ],
       "topic": "Explain hierarchical-model limits, business-rule sources, backup and mobile marketing",
@@ -1169,7 +1085,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of trips for each trip date.",
-      "answer": "Access SQL using explicit JOIN\nSELECT TripDate, Count(BookingID) AS [Total Trips]\nFROM BOOKING\nGROUP BY TripDate;\nAlternative Access SQL\nSELECT TripDate, Count(BookingID) AS [Total Trips]\nFROM BOOKING\nGROUP BY TripDate;",
+      "answer": "Access SQL - model answer\nSELECT DateValue(B.TripDate) AS TripDate,\nCount(B.BookingID) AS [Total Trips]\nFROM BOOKING AS B\nWHERE B.TripDate IS NOT NULL\nGROUP BY DateValue(B.TripDate);\n\nDateValue groups trips by calendar date even when TripDate stores a time. Each booking counts as one trip record.",
       "context": "e-Travel Package relational schema (* denotes a foreign key):\nCUSTOMERS (CustomerID, FirstName, LastName, PhoneNumber)\nBOOKING (BookingID, BookingDate, NumberOfPax, TripDate, CustomerID*, GuideID*, PackageID*)\nGUIDE (GuideID, GuideName, BasicSalary, HireDate)\nPACKAGE (PackageID, PackageName, PricePerPax, PackageDetails)"
     },
     {
@@ -1214,7 +1130,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display package names booked more than 70 times.",
-      "answer": "Access SQL using explicit JOIN\nSELECT P.PackageName, Count(B.BookingID) AS [Total Bookings]\nFROM PACKAGE AS P\nINNER JOIN BOOKING AS B ON P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;\nAlternative Access SQL\nSELECT P.PackageName,\nCount(B.BookingID) AS [Total Bookings]\nFROM PACKAGE P, BOOKING B\nWHERE P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;",
+      "answer": "Access SQL - model answer\nSELECT P.PackageName\nFROM PACKAGE AS P\nINNER JOIN BOOKING AS B ON P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;\n\nAlternative Access SQL\nSELECT P.PackageName\nFROM PACKAGE P, BOOKING B\nWHERE P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;",
       "context": "e-Travel Package relational schema (* denotes a foreign key):\nCUSTOMERS (CustomerID, FirstName, LastName, PhoneNumber)\nBOOKING (BookingID, BookingDate, NumberOfPax, TripDate, CustomerID*, GuideID*, PackageID*)\nGUIDE (GuideID, GuideName, BasicSalary, HireDate)\nPACKAGE (PackageID, PackageName, PricePerPax, PackageDetails)"
     },
     {
@@ -1237,9 +1153,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q1",
       "session": "July 2025",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain applications, database location, relational keys and DBMS selection",
       "type": "theory_and_applied_interpretation",
@@ -1253,9 +1167,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q1",
       "session": "July 2025",
       "chapters": [
-        1,
-        3,
-        6
+        1
       ],
       "topic": "Explain applications, database location, relational keys and DBMS selection",
       "type": "theory_and_applied_interpretation",
@@ -1269,9 +1181,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q1",
       "session": "July 2025",
       "chapters": [
-        1,
-        3,
-        6
+        3
       ],
       "topic": "Explain applications, database location, relational keys and DBMS selection",
       "type": "theory_and_applied_interpretation",
@@ -1286,8 +1196,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q1",
       "session": "July 2025",
       "chapters": [
-        1,
-        3,
         6
       ],
       "topic": "Explain applications, database location, relational keys and DBMS selection",
@@ -1302,10 +1210,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q2",
       "session": "July 2025",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        2
       ],
       "topic": "Explain network-model limits, table violations, designer views and Big Data benefits",
       "type": "theory_and_applied_interpretation",
@@ -1319,10 +1224,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q2",
       "session": "July 2025",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        3
       ],
       "topic": "Explain network-model limits, table violations, designer views and Big Data benefits",
       "type": "theory_and_applied_interpretation",
@@ -1337,10 +1239,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q2",
       "session": "July 2025",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        6
       ],
       "topic": "Explain network-model limits, table violations, designer views and Big Data benefits",
       "type": "theory_and_applied_interpretation",
@@ -1354,9 +1253,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY25-Q2",
       "session": "July 2025",
       "chapters": [
-        2,
-        3,
-        6,
         8
       ],
       "topic": "Explain network-model limits, table violations, designer views and Big Data benefits",
@@ -1438,7 +1334,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to calculate the total charge for each employee, naming the result Total Charge.",
-      "answer": "Access SQL using explicit JOIN\nSELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name],\nSum(A.AssignHours * J.JobChargeHour) AS [Total Charge]\nFROM (EMPLOYEE AS E\nINNER JOIN JOB AS J ON E.JobCode = J.JobCode)\nINNER JOIN ASSIGN AS A ON E.EmpID = A.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName;\nAlternative Access SQL\nSELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name],\nSum(A.AssignHours * J.JobChargeHour) AS [Total Charge]\nFROM EMPLOYEE E, JOB J, ASSIGN A\nWHERE E.JobCode = J.JobCode\nAND E.EmpID = A.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName;",
+      "answer": "Access SQL - model answer\nSELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name],\nSum(IIf(A.AssignID IS NULL, 0, A.AssignHours * J.JobChargeHour))\nAS [Total Charge]\nFROM (EMPLOYEE AS E\nLEFT JOIN JOB AS J ON E.JobCode = J.JobCode)\nLEFT JOIN ASSIGN AS A ON E.EmpID = A.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName;\n\nInclude every employee. Each assignment contributes its hours multiplied by the employee’s hourly rate. An employee with no assignments has a total charge of zero.",
       "context": "XY Company relational schema:\nEMPLOYEE (EmpID, EmpFirstName, EmpLastName, EmpHireDate, JobCode)\nJOB (JobCode, JobName, JobChargeHour)\nPROJECT (ProjCode, ProjName)\nASSIGN (AssignID, AssignDate, AssignHours, ProjCode, EmpID)"
     },
     {
@@ -1453,7 +1349,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to display the full names of employees assigned to more than two projects.",
-      "answer": "Access SQL using explicit JOIN\nSELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE AS E\nINNER JOIN (\nSELECT EmpID, ProjCode\nFROM ASSIGN\nGROUP BY EmpID, ProjCode\n) AS AP ON E.EmpID = AP.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(AP.ProjCode) > 2;\nAlternative Access SQL\n-- Query 1: keep one row for each employee-project pair.\nSELECT EmpID, ProjCode\nFROM ASSIGN\nGROUP BY EmpID, ProjCode;\n-- Save Query 1 as Q_EmpProject.\n-- Query 2: count distinct projects for each employee.\nSELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE E, Q_EmpProject Q\nWHERE E.EmpID = Q.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(Q.ProjCode) > 2;\nAccess note: Use the complete Access SQL answer shown above; a saved-query sequence is acceptable when it returns the same result.",
+      "answer": "Access SQL - model answer\nSELECT E.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE AS E\nINNER JOIN (\n    SELECT EmpID, ProjCode\n    FROM ASSIGN\n    GROUP BY EmpID, ProjCode\n) AS AP ON E.EmpID = AP.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(AP.ProjCode) > 2;\n\nAlternative Access SQL\n-- Query 1: save one row per employee–project pair as Q_EmpProject.\nSELECT EmpID, ProjCode\nFROM ASSIGN\nGROUP BY EmpID, ProjCode;\n-- Query 2: count projects per employee.\nSELECT E.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE E, Q_EmpProject Q\nWHERE E.EmpID = Q.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(Q.ProjCode) > 2;",
       "context": "XY Company relational schema:\nEMPLOYEE (EmpID, EmpFirstName, EmpLastName, EmpHireDate, JobCode)\nJOB (JobCode, JobName, JobChargeHour)\nPROJECT (ProjCode, ProjName)\nASSIGN (AssignID, AssignDate, AssignHours, ProjCode, EmpID)"
     },
     {
@@ -1476,9 +1372,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q1",
       "session": "July 2026",
       "chapters": [
-        1,
-        4,
-        6
+        1
       ],
       "topic": "Explain database/DBMS, manual-file problems, business rules and DBLC initial study",
       "type": "theory_and_applied_interpretation",
@@ -1492,9 +1386,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q1",
       "session": "July 2026",
       "chapters": [
-        1,
-        4,
-        6
+        1
       ],
       "topic": "Explain database/DBMS, manual-file problems, business rules and DBLC initial study",
       "type": "theory_and_applied_interpretation",
@@ -1509,9 +1401,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q1",
       "session": "July 2026",
       "chapters": [
-        1,
-        4,
-        6
+        2
       ],
       "topic": "Explain database/DBMS, manual-file problems, business rules and DBLC initial study",
       "type": "theory_and_applied_interpretation",
@@ -1525,8 +1415,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q1",
       "session": "July 2026",
       "chapters": [
-        1,
-        4,
         6
       ],
       "topic": "Explain database/DBMS, manual-file problems, business rules and DBLC initial study",
@@ -1541,10 +1429,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q2",
       "session": "July 2026",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        2
       ],
       "topic": "Explain OODM limits, integrity constraints, design approaches and multimedia applications",
       "type": "theory_and_applied_interpretation",
@@ -1558,10 +1443,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q2",
       "session": "July 2026",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        3
       ],
       "topic": "Explain OODM limits, integrity constraints, design approaches and multimedia applications",
       "type": "theory_and_applied_interpretation",
@@ -1576,10 +1458,7 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q2",
       "session": "July 2026",
       "chapters": [
-        2,
-        3,
-        6,
-        8
+        6
       ],
       "topic": "Explain OODM limits, integrity constraints, design approaches and multimedia applications",
       "type": "theory_and_applied_interpretation",
@@ -1593,9 +1472,6 @@ window.ICT450_PRACTICE_DATA = {
       "parentId": "JULY26-Q2",
       "session": "July 2026",
       "chapters": [
-        2,
-        3,
-        6,
         8
       ],
       "topic": "Explain OODM limits, integrity constraints, design approaches and multimedia applications",
@@ -1692,7 +1568,7 @@ window.ICT450_PRACTICE_DATA = {
       "difficulty": "advanced",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to show each class name and its enrolled-member count where more than 15 members enrolled after 1 January 2026.",
-      "answer": "Access SQL using explicit JOIN\nSELECT C.ClassName,\nCount(E.Member_ID) AS [Total Members]\nFROM [CLASS] AS C\nINNER JOIN ENROLLMENT AS E\nON C.Class_ID = E.Class_ID\nWHERE E.EnrollDate > #2026-01-01#\nGROUP BY C.Class_ID, C.ClassName\nHAVING Count(E.Member_ID) > 15;\nAlternative Access SQL\nSELECT C.ClassName,\nCOUNT(E.Member_ID) AS [Total Members]\nFROM [CLASS] C, ENROLLMENT E\nWHERE C.Class_ID = E.Class_ID\nAND E.EnrollDate > #2026-01-01#\nGROUP BY C.Class_ID, C.ClassName\nHAVING COUNT(E.Member_ID) > 15;",
+      "answer": "Access SQL - model answer\nSELECT C.ClassName,\nCount(E.Member_ID) AS [Total Members]\nFROM [CLASS] AS C\nINNER JOIN ENROLLMENT AS E ON C.Class_ID = E.Class_ID\nWHERE E.EnrollDate >= #2026-01-02#\nGROUP BY C.Class_ID, C.ClassName\nHAVING Count(E.Member_ID) > 15;\n\nStart at 2 January so every time on 1 January is excluded. More than 15 means a class with exactly 15 qualifying members stays out.\n\nAlternative Access SQL\nSELECT C.ClassName, Count(E.Member_ID) AS [Total Members]\nFROM [CLASS] C, ENROLLMENT E\nWHERE C.Class_ID = E.Class_ID\nAND E.EnrollDate >= #2026-01-02#\nGROUP BY C.Class_ID, C.ClassName\nHAVING Count(E.Member_ID) > 15;",
       "context": "Fitness Center relational schema (* denotes a foreign key):\nTRAINER (Trainer_ID, Name, Specialization, Salary)\nCLASS (Class_ID, ClassName, Schedule, Trainer_ID*)\nMEMBER (Member_ID, MemberName, Level)\nENROLLMENT (Member_ID*, Class_ID*, EnrollDate)"
     },
     {
@@ -1797,7 +1673,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write DDL and aggregate/join SQL for package delivery",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list the names of riders who have made at least one delivery.",
-      "modelSql": "SELECT DISTINCT R.RiderName\nFROM RIDER AS R\nINNER JOIN DELIVERY AS D ON R.RiderID = D.RiderID;",
+      "modelSql": "SELECT R.RiderName\nFROM RIDER AS R\nINNER JOIN DELIVERY AS D ON R.RiderID = D.RiderID\nGROUP BY R.RiderID, R.RiderName;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -1806,13 +1682,14 @@ window.ICT450_PRACTICE_DATA = {
         ],
         "clauses": [
           "JOIN",
-          "DISTINCT"
+          "GROUP BY"
         ],
         "functions": [],
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "Ninja Package relational schema:\nRIDER (RiderID, RiderName, StartDate, HpNum)\nCUSTOMER (ICNum, CustName, CustPhone, CustAddress)\nDELIVERY (PackageID, DateDeliver, RiderID, ICNum, Status)\nStatus is either delivered or unsuccessful."
+      "context": "Ninja Package relational schema:\nRIDER (RiderID, RiderName, StartDate, HpNum)\nCUSTOMER (ICNum, CustName, CustPhone, CustAddress)\nDELIVERY (PackageID, DateDeliver, RiderID, ICNum, Status)\nStatus is either delivered or unsuccessful.",
+      "modelNote": "Group by rider ID as well as name. Each rider appears once even if two riders share a name."
     },
     {
       "id": "FEB23-Q4-E",
@@ -1916,7 +1793,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write DDL, subquery, date-range and grouping SQL for loans",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list officers who manage housing loans and belong to the Finance department.",
-      "modelSql": "SELECT DISTINCT O.StaffName\nFROM (OFFICER AS O\nINNER JOIN DEPARTMENT AS D ON O.DeptID = D.DeptID)\nINNER JOIN LOAN AS L ON O.StaffID = L.StaffID\nWHERE L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance';",
+      "modelSql": "SELECT O.StaffName\nFROM (OFFICER AS O\nINNER JOIN DEPARTMENT AS D ON O.DeptID = D.DeptID)\nINNER JOIN LOAN AS L ON O.StaffID = L.StaffID\nWHERE L.LoanType = 'Housing Loan'\nAND D.DeptName = 'Finance'\nGROUP BY O.StaffID, O.StaffName;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -1927,13 +1804,14 @@ window.ICT450_PRACTICE_DATA = {
         "clauses": [
           "WHERE",
           "JOIN",
-          "DISTINCT"
+          "GROUP BY"
         ],
         "functions": [],
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)"
+      "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)",
+      "modelNote": "Group by staff ID and name to list each qualifying officer once, including officers who share a name."
     },
     {
       "id": "JULY23-Q4-E",
@@ -1941,7 +1819,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write DDL, subquery, date-range and grouping SQL for loans",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the total loan amount for each loan type.",
-      "modelSql": "SELECT L.LoanType, Sum(A.LoanTotal) AS [Total Loan]\nFROM LOAN AS L\nINNER JOIN APPLYLOAN AS A ON L.LoanID = A.LoanID\nGROUP BY L.LoanType;",
+      "modelSql": "SELECT L.LoanType,\nIIf(Count(A.LoanID) = 0, 0, Sum(A.LoanTotal)) AS [Total Loan]\nFROM LOAN AS L\nLEFT JOIN APPLYLOAN AS A ON L.LoanID = A.LoanID\nGROUP BY L.LoanType;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -1950,15 +1828,18 @@ window.ICT450_PRACTICE_DATA = {
         ],
         "clauses": [
           "JOIN",
+          "LEFT JOIN",
           "GROUP BY"
         ],
         "functions": [
+          "COUNT",
           "SUM"
         ],
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)"
+      "context": "Loan database relational schema:\nDEPARTMENT (DeptID, DeptName)\nAPPLYLOAN (ClientNum, LoanID, LoanTotal, LoanRemainder, LoanDate)\nLOAN (LoanID, LoanType, StaffID)\nCLIENT (ClientNum, ClientName, ClientAddress, ClientPhoneNum)\nOFFICER (StaffID, StaffName, DeptID)",
+      "modelNote": "LEFT JOIN retains loan types with no applications. The total for such a type is zero."
     },
     {
       "id": "JAN24-Q4-A",
@@ -2038,7 +1919,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write date, aggregate, grouping and maximum-result SQL for movies",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to list reviewers who have submitted more than two reviews.",
-      "modelSql": "SELECT R.ReviewerName, Count(V.ReviewID) AS [Total Reviews]\nFROM REVIEWER AS R\nINNER JOIN REVIEW AS V ON R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;",
+      "modelSql": "SELECT R.ReviewerName\nFROM REVIEWER AS R\nINNER JOIN REVIEW AS V ON R.ReviewerID = V.ReviewerID\nGROUP BY R.ReviewerID, R.ReviewerName\nHAVING Count(V.ReviewID) > 2;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2091,7 +1972,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write grouped, anti-join and counting SQL for electronic voting",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of candidates for each faculty.",
-      "modelSql": "SELECT F.FacultyID, F.FacultyName,\nCount(C.CandidateID) AS [Total Candidates]\nFROM (FACULTY AS F\nINNER JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nINNER JOIN CANDIDATE AS C ON S.StudentID = C.StudentID\nGROUP BY F.FacultyID, F.FacultyName;",
+      "modelSql": "SELECT F.FacultyID, F.FacultyName,\nCount(C.CandidateID) AS [Total Candidates]\nFROM (FACULTY AS F\nLEFT JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nLEFT JOIN CANDIDATE AS C ON S.StudentID = C.StudentID\nGROUP BY F.FacultyID, F.FacultyName;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2101,6 +1982,7 @@ window.ICT450_PRACTICE_DATA = {
         ],
         "clauses": [
           "JOIN",
+          "LEFT JOIN",
           "GROUP BY"
         ],
         "functions": [
@@ -2109,7 +1991,8 @@ window.ICT450_PRACTICE_DATA = {
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
+      "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates.",
+      "modelNote": "Count CandidateID so faculties without candidates appear with a total of zero."
     },
     {
       "id": "JULY24-Q4-B",
@@ -2117,21 +2000,21 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write grouped, anti-join and counting SQL for electronic voting",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display students who have not voted for any candidate.",
-      "modelSql": "SELECT S.*\nFROM STUDENT AS S\nLEFT JOIN VOTING AS V ON S.StudentID = V.StudID\nWHERE V.VotingID IS NULL;",
-      "modelNote": "This answer treats a VOTING row as evidence that a student voted. If a VOTING row can exist without a VOTING_DETAILS row, check the details table to find students who selected no candidate.",
+      "modelSql": "SELECT S.*\nFROM STUDENT AS S\nWHERE NOT EXISTS (\n    SELECT *\n    FROM VOTING AS V\n    INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n    WHERE V.StudID = S.StudentID\n);",
+      "modelNote": "A student with a VOTING record but no candidate selection still belongs in the result.",
       "features": {
         "operation": "SELECT",
         "tables": [
           "STUDENT",
-          "VOTING"
+          "VOTING",
+          "VOTING_DETAILS"
         ],
         "clauses": [
           "WHERE",
-          "JOIN",
-          "LEFT JOIN"
+          "JOIN"
         ],
         "functions": [],
-        "minimumSubqueries": 0,
+        "minimumSubqueries": 1,
         "dateBounds": []
       },
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
@@ -2142,23 +2025,26 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write grouped, anti-join and counting SQL for electronic voting",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of voters for each faculty.",
-      "modelSql": "SELECT F.FacultyID, F.FacultyName,\nCount(V.VotingID) AS [Total Voters]\nFROM (FACULTY AS F\nINNER JOIN STUDENT AS S ON F.FacultyID = S.FacultyID)\nINNER JOIN VOTING AS V ON S.StudentID = V.StudID\nGROUP BY F.FacultyID, F.FacultyName;",
-      "modelNote": "Counting VOTING rows equals counting distinct students only if each student has at most one VOTING row. The paper does not state that uniqueness rule; with repeat voting records, group by student before counting voters.",
+      "modelSql": "SELECT F.FacultyID, F.FacultyName,\nCount(X.StudentID) AS [Total Voters]\nFROM FACULTY AS F\nLEFT JOIN (\n    SELECT DISTINCT S.FacultyID, S.StudentID\n    FROM (STUDENT AS S\n    INNER JOIN VOTING AS V ON S.StudentID = V.StudID)\n    INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n) AS X ON F.FacultyID = X.FacultyID\nGROUP BY F.FacultyID, F.FacultyName;",
+      "modelNote": "Count each student who selected a candidate once. Faculties with no voters have a count of zero.",
       "features": {
         "operation": "SELECT",
         "tables": [
           "FACULTY",
           "STUDENT",
-          "VOTING"
+          "VOTING",
+          "VOTING_DETAILS"
         ],
         "clauses": [
           "JOIN",
-          "GROUP BY"
+          "LEFT JOIN",
+          "GROUP BY",
+          "DISTINCT"
         ],
         "functions": [
           "COUNT"
         ],
-        "minimumSubqueries": 0,
+        "minimumSubqueries": 1,
         "dateBounds": []
       },
       "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
@@ -2169,7 +2055,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write grouped, anti-join and counting SQL for electronic voting",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display the full names of candidates with more than 500 votes.",
-      "modelSql": "SELECT S.FirstName & ' ' & S.LastName AS [Candidate Name],\nCount(VD.VotingID) AS [Total Votes]\nFROM (CANDIDATE AS C\nINNER JOIN STUDENT AS S ON C.StudentID = S.StudentID)\nINNER JOIN VOTING_DETAILS AS VD ON C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;",
+      "modelSql": "SELECT S.FirstName & ' ' & S.LastName AS [Candidate Name]\nFROM (CANDIDATE AS C\nINNER JOIN STUDENT AS S ON C.StudentID = S.StudentID)\nINNER JOIN VOTING_DETAILS AS VD ON C.CandidateID = VD.CandidateID\nGROUP BY C.CandidateID, S.FirstName, S.LastName\nHAVING Count(VD.VotingID) > 500;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2196,7 +2082,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write grouped, anti-join and counting SQL for electronic voting",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to count students who voted for exactly one candidate.",
-      "modelSql": "SELECT Count(*) AS [Total Students]\nFROM (\nSELECT V.StudID\nFROM VOTING AS V\nINNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\nGROUP BY V.StudID\nHAVING Count(VD.CandidateID) = 1\n) AS X;",
+      "modelSql": "SELECT Count(*) AS [Total Students]\nFROM (\n    SELECT X.StudID\n    FROM (\n        SELECT DISTINCT V.StudID, VD.CandidateID\n        FROM VOTING AS V\n        INNER JOIN VOTING_DETAILS AS VD ON V.VotingID = VD.VotingID\n    ) AS X\n    GROUP BY X.StudID\n    HAVING Count(*) = 1\n) AS Y;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2206,15 +2092,17 @@ window.ICT450_PRACTICE_DATA = {
         "clauses": [
           "JOIN",
           "GROUP BY",
-          "HAVING"
+          "HAVING",
+          "DISTINCT"
         ],
         "functions": [
           "COUNT"
         ],
-        "minimumSubqueries": 1,
+        "minimumSubqueries": 2,
         "dateBounds": []
       },
-      "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates."
+      "context": "University e-Voting relational schema (* denotes a foreign key):\nSTUDENT (StudentID, FirstName, LastName, PhoneNumber, FacultyID*)\nCANDIDATE (CandidateID, StudentID*)\nVOTING (VotingID, VotingDate, StudID*)\nVOTING_DETAILS (VotingID*, CandidateID*, VotingTime)\nFACULTY (FacultyID, FacultyName)\nEach student may vote for up to two candidates.",
+      "modelNote": "First keep one row for each student and candidate pair. Then count the students who selected exactly one distinct candidate."
     },
     {
       "id": "FEB25-Q4-A",
@@ -2222,13 +2110,14 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write aggregate, maximum, UPDATE and date-range SQL for travel bookings",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to calculate the number of trips for each trip date.",
-      "modelSql": "SELECT TripDate, Count(BookingID) AS [Total Trips]\nFROM BOOKING\nGROUP BY TripDate;",
+      "modelSql": "SELECT DateValue(B.TripDate) AS TripDate,\nCount(B.BookingID) AS [Total Trips]\nFROM BOOKING AS B\nWHERE B.TripDate IS NOT NULL\nGROUP BY DateValue(B.TripDate);",
       "features": {
         "operation": "SELECT",
         "tables": [
           "BOOKING"
         ],
         "clauses": [
+          "WHERE",
           "GROUP BY"
         ],
         "functions": [
@@ -2237,7 +2126,8 @@ window.ICT450_PRACTICE_DATA = {
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "e-Travel Package relational schema (* denotes a foreign key):\nCUSTOMERS (CustomerID, FirstName, LastName, PhoneNumber)\nBOOKING (BookingID, BookingDate, NumberOfPax, TripDate, CustomerID*, GuideID*, PackageID*)\nGUIDE (GuideID, GuideName, BasicSalary, HireDate)\nPACKAGE (PackageID, PackageName, PricePerPax, PackageDetails)"
+      "context": "e-Travel Package relational schema (* denotes a foreign key):\nCUSTOMERS (CustomerID, FirstName, LastName, PhoneNumber)\nBOOKING (BookingID, BookingDate, NumberOfPax, TripDate, CustomerID*, GuideID*, PackageID*)\nGUIDE (GuideID, GuideName, BasicSalary, HireDate)\nPACKAGE (PackageID, PackageName, PricePerPax, PackageDetails)",
+      "modelNote": "DateValue groups trips by calendar date even when TripDate stores a time. Each booking counts as one trip record."
     },
     {
       "id": "FEB25-Q4-B",
@@ -2297,7 +2187,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write aggregate, maximum, UPDATE and date-range SQL for travel bookings",
       "marks": 4,
       "prompt": "Write a Microsoft Access SQL query to display package names booked more than 70 times.",
-      "modelSql": "SELECT P.PackageName, Count(B.BookingID) AS [Total Bookings]\nFROM PACKAGE AS P\nINNER JOIN BOOKING AS B ON P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;",
+      "modelSql": "SELECT P.PackageName\nFROM PACKAGE AS P\nINNER JOIN BOOKING AS B ON P.PackageID = B.PackageID\nGROUP BY P.PackageID, P.PackageName\nHAVING Count(B.BookingID) > 70;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2377,7 +2267,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write date, calculation, grouping and subquery SQL for project assignments",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to calculate the total charge for each employee, naming the result Total Charge.",
-      "modelSql": "SELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name],\nSum(A.AssignHours * J.JobChargeHour) AS [Total Charge]\nFROM (EMPLOYEE AS E\nINNER JOIN JOB AS J ON E.JobCode = J.JobCode)\nINNER JOIN ASSIGN AS A ON E.EmpID = A.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName;",
+      "modelSql": "SELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name],\nSum(IIf(A.AssignID IS NULL, 0, A.AssignHours * J.JobChargeHour))\nAS [Total Charge]\nFROM (EMPLOYEE AS E\nLEFT JOIN JOB AS J ON E.JobCode = J.JobCode)\nLEFT JOIN ASSIGN AS A ON E.EmpID = A.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2387,6 +2277,7 @@ window.ICT450_PRACTICE_DATA = {
         ],
         "clauses": [
           "JOIN",
+          "LEFT JOIN",
           "GROUP BY"
         ],
         "functions": [
@@ -2395,7 +2286,8 @@ window.ICT450_PRACTICE_DATA = {
         "minimumSubqueries": 0,
         "dateBounds": []
       },
-      "context": "XY Company relational schema:\nEMPLOYEE (EmpID, EmpFirstName, EmpLastName, EmpHireDate, JobCode)\nJOB (JobCode, JobName, JobChargeHour)\nPROJECT (ProjCode, ProjName)\nASSIGN (AssignID, AssignDate, AssignHours, ProjCode, EmpID)"
+      "context": "XY Company relational schema:\nEMPLOYEE (EmpID, EmpFirstName, EmpLastName, EmpHireDate, JobCode)\nJOB (JobCode, JobName, JobChargeHour)\nPROJECT (ProjCode, ProjName)\nASSIGN (AssignID, AssignDate, AssignHours, ProjCode, EmpID)",
+      "modelNote": "Include every employee. Each assignment contributes its hours multiplied by the employee’s hourly rate. An employee with no assignments has a total charge of zero."
     },
     {
       "id": "JULY25-Q4-C",
@@ -2403,7 +2295,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write date, calculation, grouping and subquery SQL for project assignments",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to display the full names of employees assigned to more than two projects.",
-      "modelSql": "SELECT E.EmpID,\nE.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE AS E\nINNER JOIN (\nSELECT EmpID, ProjCode\nFROM ASSIGN\nGROUP BY EmpID, ProjCode\n) AS AP ON E.EmpID = AP.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(AP.ProjCode) > 2;",
+      "modelSql": "SELECT E.EmpFirstName & ' ' & E.EmpLastName AS [Employee Name]\nFROM EMPLOYEE AS E\nINNER JOIN (\n    SELECT EmpID, ProjCode\n    FROM ASSIGN\n    GROUP BY EmpID, ProjCode\n) AS AP ON E.EmpID = AP.EmpID\nGROUP BY E.EmpID, E.EmpFirstName, E.EmpLastName\nHAVING Count(AP.ProjCode) > 2;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2503,7 +2395,7 @@ window.ICT450_PRACTICE_DATA = {
       "topic": "Write composite-key DDL, filtering, grouping and subquery SQL for a fitness centre",
       "marks": 5,
       "prompt": "Write a Microsoft Access SQL query to show each class name and its enrolled-member count where more than 15 members enrolled after 1 January 2026.",
-      "modelSql": "SELECT C.ClassName,\nCount(E.Member_ID) AS [Total Members]\nFROM [CLASS] AS C\nINNER JOIN ENROLLMENT AS E\nON C.Class_ID = E.Class_ID\nWHERE E.EnrollDate > #2026-01-01#\nGROUP BY C.Class_ID, C.ClassName\nHAVING Count(E.Member_ID) > 15;",
+      "modelSql": "SELECT C.ClassName,\nCount(E.Member_ID) AS [Total Members]\nFROM [CLASS] AS C\nINNER JOIN ENROLLMENT AS E ON C.Class_ID = E.Class_ID\nWHERE E.EnrollDate >= #2026-01-02#\nGROUP BY C.Class_ID, C.ClassName\nHAVING Count(E.Member_ID) > 15;",
       "features": {
         "operation": "SELECT",
         "tables": [
@@ -2521,10 +2413,11 @@ window.ICT450_PRACTICE_DATA = {
         ],
         "minimumSubqueries": 0,
         "dateBounds": [
-          "2026-01-01"
+          "2026-01-02"
         ]
       },
-      "context": "Fitness Center relational schema (* denotes a foreign key):\nTRAINER (Trainer_ID, Name, Specialization, Salary)\nCLASS (Class_ID, ClassName, Schedule, Trainer_ID*)\nMEMBER (Member_ID, MemberName, Level)\nENROLLMENT (Member_ID*, Class_ID*, EnrollDate)"
+      "context": "Fitness Center relational schema (* denotes a foreign key):\nTRAINER (Trainer_ID, Name, Specialization, Salary)\nCLASS (Class_ID, ClassName, Schedule, Trainer_ID*)\nMEMBER (Member_ID, MemberName, Level)\nENROLLMENT (Member_ID*, Class_ID*, EnrollDate)",
+      "modelNote": "Start at 2 January so every time on 1 January is excluded. More than 15 means a class with exactly 15 qualifying members stays out."
     },
     {
       "id": "JULY26-Q4-D",

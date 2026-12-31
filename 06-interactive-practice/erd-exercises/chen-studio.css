@@ -229,9 +229,6 @@ summary:focus-visible {
     align-items: start;
     gap: 1rem;
 }
-.studio-grid.instructor-mode { grid-template-columns: minmax(0, 1fr); }
-.studio-grid.instructor-mode .bank-panel { display: none; }
-.instructor-answer-view .slot { cursor: default; }
 
 .bank-panel {
     position: sticky;

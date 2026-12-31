@@ -3,58 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#17365d">
+  <meta name="theme-color" content="#f5f7fc">
   <meta name="description" content="ICT450 revision hub for Database Design and Development.">
-  <meta name="ict450-release" content="2026.10.04-r62">
+  <meta name="ict450-release" content="v2">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2317365d'/%3E%3Cellipse cx='32' cy='17' rx='20' ry='8' fill='%23fff'/%3E%3Cpath d='M12 17v15c0 4 9 8 20 8s20-4 20-8V17M12 32v15c0 4 9 8 20 8s20-4 20-8V32' fill='none' stroke='%23fff' stroke-width='5'/%3E%3C/svg%3E">
   <title>ICT450 Revision Hub</title>
-  <link rel="stylesheet" href="hub.css?v=2026.10.04-r62">
-  <link rel="stylesheet" href="hub-content.css?v=2026.10.04-r62">
+  <link rel="stylesheet" href="hub.css?v=v2">
+  <link rel="stylesheet" href="hub-content.css?v=v2">
+  <link rel="stylesheet" href="chapter-hub.css?v=2">
+  <link rel="stylesheet" href="exam-library.css?v=2">
+  <link rel="stylesheet" href="pilot-layout.css?v=2">
+  <link rel="stylesheet" href="study-shell.css?v=2">
+  <link rel="stylesheet" href="study-layout.css?v=2">
+  <link rel="stylesheet" href="normalization-workspace.css?v=2">
+  <link rel="stylesheet" href="study-progress.css?v=2">
+  <link rel="stylesheet" href="assessment-prep.css?v=2">
+  <script src="study-storage.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#hub-main">Skip to learning materials</a>
   <header class="hub-header">
-    <button class="menu-button" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
-    <a class="hub-brand" href="#home" data-route="home"><span class="brand-icon">DB</span><span><strong>ICT450</strong><small>Revision Hub</small></span></a>
-    <label class="global-search"><span class="visually-hidden">Search the hub</span><input id="globalSearch" type="search" placeholder="Search materials, SQL, ERD, examinations…"></label>
-    <a class="practice-link" href="06-interactive-practice/index.html"><span>Practice Studio</span><b>108</b></a>
+    <div class="hub-top">
+      <a class="hub-brand" href="#home" aria-label="ICT450 Home">
+        <span class="study-brand-mark" aria-hidden="true"><span class="study-icon icon-1"></span></span>
+        <span><strong>ICT450</strong><small>Revision Hub</small></span>
+      </a>
+      <nav class="hub-primary" aria-label="Main navigation">
+        <a href="#lecture-notes" data-route="chapters">Lecture Notes</a>
+        <a href="#materials" data-route="materials">Study materials</a>
+        <a href="06-interactive-practice/index.html">Practice</a>
+        <a href="#exams" data-route="exams">Past exams</a>
+        <a href="#progress" data-route="progress">Progress</a>
+      </nav>
+      <div class="hub-header-actions">
+        <button id="searchButton" type="button" aria-label="Search" aria-controls="hubSearch" aria-expanded="false">
+          <span class="study-icon icon-search" aria-hidden="true"></span><span class="search-button-label">Search</span>
+        </button>
+      </div>
+    </div>
+    <div id="headerSearchSlot"></div>
   </header>
 
   <div class="hub-shell">
-    <aside class="hub-sidebar" id="hubSidebar" aria-label="Hub sections">
-      <nav>
-        <a href="#home" data-route="home" class="is-active">Overview</a>
-        <a href="#materials" data-route="materials">Study materials</a>
-        <a href="#exams" data-route="exams">Past examinations</a>
-        <a href="08-revision/index.html">Quizzes &amp; flashcards</a>
-        <a href="06-interactive-practice/index.html">Interactive practice</a>
-      </nav>
-    </aside>
-
-    <main id="hub-main">
-      <section class="hub-view is-visible" data-view="home">
-        <div class="dashboard-heading">
-          <div><p class="eyebrow">Database Design and Development</p><h1>ICT450 Revision Hub</h1><p class="overview-copy">Choose study materials, practise with past papers, or review a chapter with quizzes and flashcards.</p></div>
+    <main id="hub-main" tabindex="-1">
+      <section class="hub-view is-visible" data-view="chapters">
+        <div class="study-hero">
+          <p>Database Design and Development</p>
+          <h1>Lecture Notes</h1>
+          <div id="librarySearchSlot">
+            <form class="study-search" id="hubSearch" role="search" aria-label="Search the hub">
+              <label class="global-search">
+                <span class="visually-hidden">Find a topic, case or question</span>
+                <span class="study-icon icon-search" aria-hidden="true"></span>
+                <input id="globalSearch" type="search" maxlength="140" placeholder="Find a topic, case or question">
+              </label>
+              <button id="closeSearch" type="button">Close search</button>
+            </form>
+          </div>
         </div>
-        <div class="dashboard-grid">
-          <a class="launch-card" href="#materials" data-route="materials"><span>Subject resources</span><h2>Study materials</h2><p>Chapter slides, additional notes and interactive study tools.</p><b>Browse materials →</b></a>
-          <a class="launch-card" href="#exams" data-route="exams"><span>Past sessions</span><h2>Examination practice</h2><p>Question papers for structured revision practice.</p><b>Choose a paper →</b></a>
-          <a class="launch-card" href="08-revision/index.html"><span>Recall</span><h2>Quizzes and flashcards</h2><p>Short chapter checks, active recall and private progress tracking.</p><b>Start revising →</b></a>
-          <a class="launch-card accent" href="06-interactive-practice/index.html"><span>Practice</span><h2>SQL and ERD studio</h2><p>Write SQL, compare model examples and self-check diagrams.</p><b>Start practice →</b></a>
+        <div id="homeStart" class="study-resume" hidden>
+          <a id="startAction" href="#lecture-notes" aria-labelledby="startTitle" aria-describedby="startCopy">
+            <span class="study-icon icon-clock" aria-hidden="true"></span>
+            <span><strong id="startTitle">Continue</strong><small id="startCopy"></small></span>
+            <span class="study-icon icon-arrow" aria-hidden="true"></span>
+          </a>
         </div>
+        <h2 class="library-heading">All chapters</h2>
+        <div class="study-chapters" id="chapterGrid"></div>
+        <nav class="study-skills" aria-label="Practise a skill">
+          <strong>Practise a skill</strong>
+          <a href="06-interactive-practice/index.html#erd"><span class="study-icon icon-4" aria-hidden="true"></span>ERD exercises</a>
+          <a href="#normalization"><span class="study-icon icon-5" aria-hidden="true"></span>Normalization practice</a>
+          <a href="06-interactive-practice/index.html#sql"><span class="study-icon icon-7" aria-hidden="true"></span>SQL Workshop</a>
+          <a id="reviewShortcut" href="08-revision/index.html?view=activities" hidden>Review mistakes</a>
+        </nav>
       </section>
+      <section class="hub-view" data-view="chapter" id="chapterPage"></section>
 
       <section class="hub-view" data-view="materials">
-        <div class="section-title"><p class="eyebrow">Subject resources</p><h1>Study materials</h1><p>Use the official chapter slides first, then choose focused notes or interactive tools for reinforcement.</p></div>
+        <div class="section-title"><h1>Study materials</h1></div>
         <h2 class="subheading">Main reference</h2><div class="resource-grid" id="mainReferenceGrid"></div>
         <h2 class="subheading">Additional notes</h2><div class="resource-grid" id="additionalNotesGrid"></div>
         <h2 class="subheading">Interactive study tools</h2><div class="resource-grid" id="interactiveToolsGrid"></div>
+        <p class="assessment-shortcut"><a class="secondary-action" href="#assessment-prep">Assessment preparation</a></p>
       </section>
-      <section class="hub-view" data-view="exams"><div class="section-title"><p class="eyebrow">Question papers</p><h1>Past examinations</h1></div><div id="examGrid"></div></section>
-      <section class="hub-view" data-view="search"><div class="section-title"><p class="eyebrow">Hub search</p><h1 id="searchHeading">Search results</h1></div><div class="resource-grid" id="searchResults"></div></section>
+      <section class="hub-view assessment-prep" data-view="assessment-prep" aria-labelledby="assessment-title">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="#materials"><span aria-hidden="true">←</span> Study materials</a></nav>
+        <header class="assessment-header">
+          <h1 id="assessment-title">Assessment preparation</h1>
+          <p>In ICT450 on UFuture, check the current assessment scope, deadlines and submission instructions.</p>
+          <a class="primary-action" href="https://ufuture.uitm.edu.my/home/" target="_blank" rel="noopener">Open UFuture</a>
+        </header>
+
+        <section class="assessment-section" aria-labelledby="handwritten-sql">
+          <h2 id="handwritten-sql">Handwritten SQL practice</h2>
+          <p>Use each paper’s schema and sample records to write your answers by hand.</p>
+          <ul class="assessment-papers">
+            <li>
+              <a href="09-assessment-prep/sql/equipment-loans.pdf" target="_blank" rel="noopener">
+                <span class="assessment-file-type">Set 1 · PDF</span><strong>Equipment Loans</strong><span class="study-icon icon-paper" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="09-assessment-prep/sql/bakery-orders.pdf" target="_blank" rel="noopener">
+                <span class="assessment-file-type">Set 2 · PDF</span><strong>Bakery Orders</strong><span class="study-icon icon-paper" aria-hidden="true"></span>
+              </a>
+            </li>
+            <li>
+              <a href="09-assessment-prep/sql/trail-maintenance.pdf" target="_blank" rel="noopener">
+                <span class="assessment-file-type">Set 3 · PDF</span><strong>Trail Maintenance</strong><span class="study-icon icon-paper" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ul>
+          <div class="assessment-self-check">
+            <div>
+              <h3>Self-check</h3>
+              <p>After your attempt, compare your SQL and expected results with the answers for Sets 1–3.</p>
+            </div>
+            <a class="secondary-action" href="09-assessment-prep/sql/student-answer-booklet.pdf" target="_blank" rel="noopener">Student answer booklet (PDF)</a>
+          </div>
+        </section>
+
+        <section class="assessment-section" aria-labelledby="project-checklist">
+          <h2 id="project-checklist">Group project checklist</h2>
+          <p>In ICT450 on UFuture, open the current group project brief, report format and evaluation forms.</p>
+          <ol class="assessment-project">
+            <li class="study-panel">
+              <h3>Proposal</h3>
+              <p>Describe the current process and its problems. Make sure the flowchart, objectives and scope match the problem you are solving.</p>
+            </li>
+            <li class="study-panel">
+              <h3>Database design</h3>
+              <p>Write each business rule in both directions. Check that the ERD shows relationship names and cardinalities. Match table names, attributes and keys in the ERD, 3NF and data dictionary.</p>
+            </li>
+            <li class="study-panel">
+              <h3>Access implementation</h3>
+              <p>Show the SQL and result for each CREATE TABLE. Include the SQL and before-and-after screenshots for DROP and ALTER. Show sample records, explain the forms and reports, and include the question, SQL and result for each query.</p>
+            </li>
+            <li class="study-panel">
+              <h3>Final report</h3>
+              <p>Keep the cover to one page and check signatures. Include the required evaluation forms, update the table of contents and follow the submission instructions on UFuture.</p>
+            </li>
+          </ol>
+          <a class="study-text-link" href="https://ufuture.uitm.edu.my/home/" target="_blank" rel="noopener">Open UFuture for project documents</a>
+        </section>
+
+        <section class="assessment-section" aria-labelledby="assessment-revision">
+          <h2 id="assessment-revision">Written test and final exam revision</h2>
+          <div class="card-actions">
+            <a class="secondary-action" href="08-revision/index.html?view=activities">Chapter quizzes</a>
+            <a class="secondary-action" href="#exams">Past exam papers</a>
+          </div>
+        </section>
+      </section>
+      <section class="hub-view" data-view="exams" id="examLibrary"></section>
+      <section class="hub-view" data-view="progress" id="progressPage"></section>
+      <section class="hub-view" data-view="search">
+        <div class="section-title"><h1>Search results</h1></div>
+        <div id="resultSearchSlot"></div>
+        <p id="searchHeading" role="status"></p>
+        <ul class="search-results" id="searchResults"></ul>
+      </section>
     </main>
   </div>
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
-  <script src="hub.js?v=2026.10.04-r62"></script>
+  <nav class="study-mobile-nav hub-bottom-nav" aria-label="Main navigation">
+    <a href="#lecture-notes" data-route="chapters" aria-label="Lecture Notes"><span class="study-icon icon-book" aria-hidden="true"></span><span>Notes</span></a>
+    <a href="#materials" data-route="materials" aria-label="Study materials"><span class="study-icon icon-folder" aria-hidden="true"></span><span>Materials</span></a>
+    <a href="06-interactive-practice/index.html"><span class="study-icon icon-pen" aria-hidden="true"></span><span>Practice</span></a>
+    <a href="#exams" data-route="exams" aria-label="Past exams"><span class="study-icon icon-paper" aria-hidden="true"></span><span>Exams</span></a>
+    <a href="#progress" data-route="progress"><span class="study-icon icon-clock" aria-hidden="true"></span><span>Progress</span></a>
+  </nav>
+  <script src="08-revision/revision-data.js?v=v2"></script>
+  <script src="06-interactive-practice/practice-data.js?v=v2"></script>
+  <script src="practice-history.js?v=2"></script>
+  <script src="03-erd-guide/past-examination-erd-data.js?v=v2"></script>
+  <script src="03-erd-guide/past-examination-erd-pending-data.js?v=v2"></script>
+  <script src="hub-resume.js?v=2"></script>
+  <script src="exam-papers.js?v=2"></script>
+  <script src="exam-library.js?v=2"></script>
+  <script src="normalization-workspace.js?v=2"></script>
+  <script src="study-progress.js?v=2"></script>
+  <script src="hub.js?v=v2"></script>
 </body>
 </html>

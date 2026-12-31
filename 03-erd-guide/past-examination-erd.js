@@ -9,16 +9,29 @@
   const slug = new URLSearchParams(location.search).get("case");
   const active = byId.get(slug);
   const stageNames = ["Entities","Attributes","First connections","More connections","Cardinality","Complete model"];
-  const instructorDraft = Boolean(window.ICT450_ERD_INSTRUCTOR_DRAFT);
-  const homeHref = instructorDraft ? "index.html" : "past-examination-erd.html";
+  const homeHref = "past-examination-erd.html";
+
+  const julyGuide = "A%20Beginner's%20Guide%20to%20Building%20an%20ERD%20from%20Business%20Rules.html";
+  const studyMaterials = "../index.html#materials";
+  const guideElements = [
+    ["Nouns","Candidate entities","entity","Entity/table"],
+    ["Details","Attributes and keys","attribute","Attribute"],
+    ["Verbs","Relationship names","relationship","Relationship"],
+    ["Quantifiers","Minimum and maximum","cardinality","Cardinality"],
+    ["M:N rules","Associative entities","bridge","Associative entity"],
+  ];
 
   function home(){
-    document.title="Past Examination ERD Worked Examples";
-    app.innerHTML=instructorDraft
-      ? `<div class="hero"><p class="eyebrow">ICT450 · instructor reference</p><h1>ERD Guide Reference Copies</h1><p>Question-led models with their source-dependent design choices recorded.</p></div><div class="content"><div class="intro-note">The lecturer has accepted these worked interpretations for now. They are not university answer schemes; proposed details remain labelled.</div><div class="case-grid">${cases.map(c=>`<article class="case-card"><h2><a href="?case=${c.id}">${esc(c.session)} · ${esc(c.title)}</a></h2><p>Original question · six focused diagram stages · completed model</p><span class="status">Lecturer-approved worked example</span></article>`).join("")}</div></div>`
-      : `<div class="hero"><p class="eyebrow">ICT450 · worked examples</p><h1>Past Examination ERD Questions</h1><p>Read each question, identify its business rules, and assemble a connected Crow's Foot model step by step.</p></div><div class="content"><div class="case-grid">${cases.map(c=>`<article class="case-card"><h2><a href="?case=${c.id}">${esc(c.session)} · ${esc(c.title)}</a></h2><p>Question 5 · six diagram stages</p></article>`).join("")}<article class="case-card"><h2><a href="A%20Beginner's%20Guide%20to%20Building%20an%20ERD%20from%20Business%20Rules.html">July 2026 · Student Merit Activities</a></h2><p>Question 5 · seven diagram stages</p></article></div></div>`;
-    nav.innerHTML="";
-    const toggle=document.querySelector?.(".quick-nav-toggle");if(toggle)toggle.hidden=true;
+    const title = "Past Examination ERD Questions";
+    const guides = [...cases].reverse().map(c => ({...c, href:`?case=${c.id}`, stages:stageNames.length}));
+    guides.unshift({session:"July 2026", title:"Student Merit Activities", href:julyGuide, stages:7});
+    document.title = title;
+    app.innerHTML = `<header class="hero"><h1>${title}</h1>
+      <div class="hero-links"><a class="source-link" href="${studyMaterials}">← Study materials</a></div>
+      </header><div class="content">
+      <ul class="case-grid">${guides.map(c => `<li class="case-card"><a href="${c.href}">
+        <strong>${esc(c.session)} · ${esc(c.title)}</strong><span>Question 5 · ${c.stages} diagram stages</span>
+      </a></li>`).join("")}</ul></div>`;
   }
 
   // Match the introductory guide: entity dimensions follow their content,
@@ -295,57 +308,69 @@
     return `<section id="exam-answer"><h2>How to write the examination answer</h2><ol class="answer-steps"><li>Draw every entity in the final relational structure and include its required attributes.</li><li>Mark all primary and foreign keys clearly, including composite keys in associative entities.</li><li>Name every relationship and place the minimum/maximum Crow’s Foot symbols at <strong>both</strong> ends.</li><li>State any proposed key, inferred minimum or special constraint separately; do not present it as direct question wording.</li><li>Re-read the business rules and check that the diagram can represent each stated fact.</li></ol><div class="callout teaching-note"><strong>For Question 5(b):</strong> Give the requested number of distinct information outputs or reports, naming the records and attributes that make each possible. For this model, defensible examples include:${list(c.reports)}</div></section>`;
   }
   function step(c,n){
-    const section=[
-      {title:"Identify candidate entities",lead:"First isolate records that the system must keep. Some nouns are roles or attributes, not extra tables.",items:c.nodes.filter(x=>!x[4]).map(x=>x[0])},
-      {title:"Assign identifiers and attributes",lead:"Underline the identifiers supplied by the paper. A trailing * marks a proposed identifier or implementation detail, not a stated fact.",items:c.keys},
-      {title:window.ICT450_ERD_LESSONS[c.id][0].title},
-      {title:window.ICT450_ERD_LESSONS[c.id][1].title},
-      {title:window.ICT450_ERD_LESSONS[c.id][2].title},
-      {title:"Inspect the complete examination ERD",lead:"Restore the attributes to the connected model. Primary keys are underlined; numbered FK labels identify foreign keys. Check every part against the paper.",items:c.checks.concat(["State assumptions openly; do not present proposed keys as facts from the question."])}
-    ][n-1];
+    const titles = ["Identify candidate entities", "Assign identifiers and attributes",
+      ...window.ICT450_ERD_LESSONS[c.id].map((lesson) => lesson.title),
+      "Inspect the complete examination ERD"];
     const explanation=n===1?nounSurgery(c):n===2?attributeCards(c):n>=3&&n<=5?teachingStage(c,n)+(n===5?endpointTranslation(c):""):finalAnswer(c);
-    return `<section class="step" id="step-${n}"><h2><span class="num">${n}</span>${section.title}</h2>${explanation}<figure class="focus"><figcaption class="focus-head">Diagram focus · Step ${n}: ${stageNames[n-1]}</figcaption>${endpointKey(c,n)}<div class="diagram-scroll">${diagram(c,n)}</div><p class="diagram-note">The full diagram fits the available view. Entity and relationship positions remain fixed as each stage adds detail.</p></figure></section>`;
+    return `<section class="step" id="step-${n}"><h2>Step ${n} · ${titles[n-1]}</h2>${explanation}
+      <figure class="step-progress"><figcaption class="progress-head"><strong>Diagram focus · Step ${n}: ${stageNames[n-1]}</strong></figcaption>
+        ${endpointKey(c,n)}<div class="mini-diagram-wrap">${diagram(c,n)}</div>
+        <p class="diagram-note">The full diagram fits the available view. Entity and relationship positions remain fixed as each stage adds detail.</p>
+      </figure></section>`;
   }
-  function initQuickNav(){
-    if(!window.matchMedia)return;
-    const toggle=document.querySelector(".quick-nav-toggle");if(!toggle)return;
-    toggle.hidden=false;
-    const links=[...nav.querySelectorAll('a[href^="#"]')];
-    const targets=links.map(link=>document.querySelector(link.getAttribute("href"))).filter(Boolean);
-    const compact=window.matchMedia("(max-width:1240px)");
-    const close=()=>{nav.classList.remove("is-open");toggle.setAttribute("aria-expanded","false");};
-    toggle.addEventListener("click",()=>{const open=!nav.classList.contains("is-open");nav.classList.toggle("is-open",open);toggle.setAttribute("aria-expanded",String(open));});
-    links.forEach(link=>link.addEventListener("click",()=>{if(compact.matches)close();}));
-    document.addEventListener("keydown",event=>{if(event.key==="Escape")close();});
-    compact.addEventListener("change",close);
-    let frame=0;
-    const update=()=>{
-      frame=0;const marker=window.scrollY+window.innerHeight*.28;let active=targets[0];
-      targets.forEach(target=>{if(target.offsetTop<=marker)active=target;});
-      if(!active)return;
-      links.forEach(link=>{const current=link.getAttribute("href")===`#${active.id}`;link.classList.toggle("is-active",current);if(current)link.setAttribute("aria-current","location");else link.removeAttribute("aria-current");});
-    };
-    window.addEventListener("scroll",()=>{if(!frame)frame=requestAnimationFrame(update);},{passive:true});
-    update();
-  }
+
   function renderCase(c){
-    document.title=`${c.session} Question 5 ERD · ICT450`;
-    const images=c.pages.map((src,i)=>`<figure class="source-sheet"><a href="${src}" target="_blank"><img src="${src}" alt="${esc(c.session)} Question 5 page ${i+1}" loading="lazy"></a><figcaption>Question 5${c.pages.length>1?` · page ${i+1} of ${c.pages.length}`:""}. Select to enlarge.</figcaption></figure>`).join("");
-    app.innerHTML=`<div class="hero" id="top"><p class="eyebrow">Past examination · ${esc(c.session)} · Question 5${instructorDraft?" · instructor reference":""}</p><h1>${esc(c.title)}</h1><p>Source question, colour-coded business-rule evidence, six focused model stages and a complete Crow's Foot diagram.</p></div>
-      <div class="content"><p><a href="${homeHref}">← All worked ERD questions</a> · <a href="${c.paper}" target="_blank">Open the full examination paper</a></p>
-      <div class="callout">Question 5(a) asks for a complete Crow's Foot ERD (16 marks). Question 5(b) asks for information or reports obtainable from the model (4 marks).</div>${c.reviewNotes?.length?`<div class="callout amber"><strong>Design choices used in this model</strong>${list(c.reviewNotes)}</div>`:""}
-      <section id="question"><h2>Full business-rules question</h2><div class="source-grid">${images}</div><p>${esc(c.intro)}</p><div class="legend"><span class="e">Entity</span><span class="a">Attribute</span><span class="r">Relationship</span><span class="c">Cardinality</span><span class="b">Associative structure</span></div><ol class="rules">${c.rules.map((r,i)=>`<li id="rule-${i+1}">${marked(r)}</li>`).join("")}</ol>${c.preTasks?`<p>${esc(c.preTasks)}</p>`:""}<div class="tasks"><strong>Question tasks</strong><p>(a) ${esc(c.taskA||"Construct a complete Entity Relationship Diagram using Crow's Foot notation, with all required entities, attributes, relationships and cardinalities.")} <strong>(16 marks)</strong></p><p>(b) ${esc(c.taskB)}</p></div></section>
-      ${Array.from({length:6},(_,i)=>step(c,i+1)).join("")}
+    document.title = `${c.session} Question 5 ERD · ICT450`;
+    const images = c.pages.map((src,i)=>`<figure class="source-extract source-sheet">
+      <a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${esc(c.session)} Question 5 page ${i+1}" loading="lazy"></a>
+      <figcaption>${esc(c.session)}, Question 5${c.pages.length>1?` · page ${i+1} of ${c.pages.length}`:""}. Select to enlarge.</figcaption>
+      </figure>`).join("");
+    app.innerHTML = `<header class="hero" id="top">
+      <p class="kicker">${esc(c.session)} · Question 5</p><h1>${esc(c.title)}</h1>
+      <div class="hero-links">
+        <a class="source-link" href="${homeHref}">← All worked ERD questions</a>
+        <a class="source-link" data-exam-guide-return="" hidden>← Return to exam question</a>
+        <a class="source-link" href="${c.paper}" target="_blank" rel="noopener">Open the full examination paper</a>
+      </div></header>
+      <div class="content">
+        <div class="intro-grid" aria-label="ERD analysis sequence">${guideElements.map(([label,description,kind],i)=>`<div class="process-card" style="--c:var(--${kind})"><strong>${i+1}. ${label}</strong>${description}</div>`).join("")}</div>
+        <div class="legend" aria-label="Colour and shape legend">${guideElements.map(([, ,kind,label])=>`<span><i aria-hidden="true" class="swatch ${kind}" style="--c:var(--${kind})"></i>${label}</span>`).join("")}</div>
+        <div class="callout">Question 5(a) asks for a complete Crow's Foot ERD (16 marks). Question 5(b) asks for information or reports obtainable from the model (4 marks).</div>
+        ${c.reviewNotes?.length?`<div class="callout amber"><strong>Design choices used in this model</strong>${list(c.reviewNotes)}</div>`:""}
+        <section class="question-sheet" id="question" aria-labelledby="full-question-title">
+          <div class="question-heading"><h2 id="full-question-title">Full business-rules question</h2><span>${esc(c.session)} · Question 5 · 20 marks</span></div>
+          ${images}
+          <div class="question-body">
+            <p class="transcription-label">Business rules with highlighted ERD clues</p>
+            <p>${esc(c.intro)}</p>
+            <ol class="business-rules rules">${c.rules.map((r,i)=>`<li id="rule-${i+1}">${marked(r)}</li>`).join("")}</ol>
+            ${c.preTasks?`<p>${esc(c.preTasks)}</p>`:""}
+            <div class="question-tasks tasks"><strong>Question tasks</strong><p>(a) ${esc(c.taskA||"Construct a complete Entity Relationship Diagram using Crow's Foot notation, with all required entities, attributes, relationships and cardinalities.")} <strong>(16 marks)</strong></p><p>(b) ${esc(c.taskB)}</p></div>
+          </div>
+        </section>
+      ${stageNames.map((_,i)=>step(c,i+1)).join("")}
       ${examinationAnswer(c)}
-      <section id="recap"><h2>Interactive assembly recap</h2><p>Move from the first candidate entities to the final connected ERD. The written step diagrams above show the relevant layer at the end of each explanation.</p><div class="recap-controls" role="group" aria-label="Model assembly stage">${stageNames.map((name,i)=>`<button type="button" data-stage="${i+1}" aria-pressed="${i===0}">${i+1}. ${name}</button>`).join("")}</div><figure class="focus"><figcaption id="recapTitle" class="focus-head">Step 1 · Entities</figcaption><div id="recapKey">${endpointKey(c,1)}</div><div id="recapDiagram" class="diagram-scroll">${diagram(c,1)}</div><p class="diagram-note">A * marks a proposed key or implementation detail. Check the paper image before treating it as a supplied fact.</p></figure></section><p><a href="${homeHref}">← View the other worked questions</a></p></div>`;
-    nav.innerHTML=`<strong>Jump to</strong><a href="#top" data-short="Top">Overview</a><a href="#question" data-short="Q">Question</a>${stageNames.map((name,i)=>`<a href="#step-${i+1}" data-short="${i+1}">${i+1} · ${name}</a>`).join("")}<a href="#exam-answer" data-short="Ans">Exam answer</a><a href="#recap" data-short="End">Recap</a>`;
+      <section class="assembly-recap" id="recap" aria-labelledby="build-title">
+        <h2 id="build-title">Interactive recap · Assemble the model layer by layer</h2>
+        <p class="assembly-intro">Move from the first candidate entities to the final connected ERD. The written step diagrams above show the relevant layer at the end of each explanation.</p>
+        <div class="stepper" role="group" aria-label="Model assembly stage">${stageNames.map((name,i)=>`<button type="button" data-stage="${i+1}" aria-pressed="${i===0}">${i+1} · ${name}</button>`).join("")}</div>
+        <figure class="build-panel">
+          <figcaption class="build-header"><strong>${esc(c.title)}</strong><span id="recapTitle" class="build-status" aria-live="polite">Step 1 · Entities</span></figcaption>
+          <div id="recapKey">${endpointKey(c,1)}</div>
+          <div id="recapDiagram" class="diagram-wrap">${diagram(c,1)}</div>
+          <p class="diagram-note">A * marks a proposed key or implementation detail. Check the paper image before treating it as a supplied fact.</p>
+        </figure>
+      </section>
+      <p><a href="${homeHref}">← View the other worked questions</a></p>
+      <p><a href="${studyMaterials}">← Study materials</a></p>
+      </div>`;
+    nav.innerHTML=`<strong>Jump to</strong><a href="#top" data-short="Top">Overview</a><a href="#question" data-short="Q">Question</a>${stageNames.map((name,i)=>`<a href="#step-${i+1}" data-short="${i+1}">${i+1} · ${name}</a>`).join("")}<a href="#exam-answer" data-short="Ans">Exam answer</a><a href="#recap" data-short="Recap">Interactive recap</a>`;
     document.querySelectorAll("[data-stage]").forEach(button=>button.addEventListener("click",()=>{
       const stage=Number(button.dataset.stage);document.querySelectorAll("[data-stage]").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
       document.getElementById("recapTitle").textContent=`Step ${stage} · ${stageNames[stage-1]}`;
       document.getElementById("recapDiagram").innerHTML=diagram(c,stage);
       document.getElementById("recapKey").innerHTML=endpointKey(c,stage);
     }));
-    initQuickNav();
   }
   if(active)renderCase(active);else home();
 })();

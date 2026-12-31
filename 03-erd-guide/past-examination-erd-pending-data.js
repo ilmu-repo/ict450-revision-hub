@@ -2,8 +2,8 @@
 const provisionalCases = [
   {
     id:"dec19",session:"December 2019",title:"Auto Servis: dealership, invoices and vehicles",
-    paper:"../../ICT450-revision-hub/04-exams/repaired/DEC19%20-%20repaired%20derivative.pdf",
-    pages:["../../ICT450-revision-hub/03-erd-guide/assets/december-2019-q5-source.png"],
+    paper:"../04-exams/repaired/DEC19%20-%20repaired%20derivative.pdf",
+    pages:["assets/december-2019-q5-source.png"],
     intro:"Auto Servis Sdn Bhd launched their first ever automotive company. Auto Servis Sdn Bhd plan to hire a database designer to build their own Car Dealership System (CDS). These requirements are required to model the database of CDS:",
     rules:[
       "[[c:Each salesperson is managed by one manager]] and [[c:each manager needs to manage many salespersons]].",
@@ -69,8 +69,8 @@ const provisionalCases = [
   },
   {
     id:"feb22",session:"February 2022",title:"UiTM: volunteer projects and assignments",
-    paper:"../../ICT450-revision-hub/04-exams/official/FEB22.pdf",
-    pages:["../../ICT450-revision-hub/03-erd-guide/assets/february-2022-q5-source.png"],
+    paper:"../04-exams/official/FEB22.pdf",
+    pages:["assets/february-2022-q5-source.png"],
     intro:"UiTM is planning to develop a volunteer management system for a better coordination and reporting for the volunteerism activities. As a database designer, you are assigned to design the database system according to the following requirements:",
     rules:[
       "Any [[e:student]] or [[e:staff]] [[c:can be a volunteer]].",
@@ -193,16 +193,6 @@ const provisionalFoundations = {
   ],edgeRules:[1,1,2,3,4,4]}
 };
 
-if (window.ICT450_ERD_INSTRUCTOR_DRAFT) {
-  window.ICT450_ERD_CASES = provisionalCases;
-  window.ICT450_ERD_LESSONS = provisionalLessons;
-  window.ICT450_ERD_FOUNDATIONS = provisionalFoundations;
-} else {
-  for (const item of provisionalCases) {
-    item.paper = item.paper.replace("../../ICT450-revision-hub/04-exams/", "../04-exams/");
-    item.pages = item.pages.map(page => page.replace("../../ICT450-revision-hub/03-erd-guide/", ""));
-  }
-  window.ICT450_ERD_CASES.unshift(...provisionalCases);
-  Object.assign(window.ICT450_ERD_LESSONS, provisionalLessons);
-  Object.assign(window.ICT450_ERD_FOUNDATIONS, provisionalFoundations);
-}
+window.ICT450_ERD_CASES.unshift(...provisionalCases);
+Object.assign(window.ICT450_ERD_LESSONS, provisionalLessons);
+Object.assign(window.ICT450_ERD_FOUNDATIONS, provisionalFoundations);

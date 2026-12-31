@@ -1,0 +1,27 @@
+.temporary-session-banner {
+  position:sticky;
+  top:0;
+  z-index:35;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:3px 14px;
+  padding:5px 14px;
+  background:#fff6dd;
+  border-bottom:1px solid #d2b76f;
+  color:#4a3512;
+  font:inherit;
+  overflow-wrap:anywhere;
+}
+.temporary-session-banner a,.temporary-session-banner button {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+  color:#4a3512;
+  font:inherit;
+  font-weight:700;
+}
+.temporary-session-banner button { border:1px solid #ab8b40; border-radius:7px; background:#fffdf8; padding:4px 10px; cursor:pointer; }
+.temporary-session-banner :focus-visible { outline:3px solid #2356a1; outline-offset:2px; }
+@media print { .temporary-session-banner { display:none; } }

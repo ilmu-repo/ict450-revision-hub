@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f7fc">
+    <title>Student Merit Activities · July 2026 Q5(a) Crow’s Foot practice</title>
+    <link rel="stylesheet" href="../../study-shell.css?v=2">
+    <link rel="stylesheet" href="crow-studio.css?v=2">
+    <link rel="stylesheet" href="exercise-shell.css?v=2">
+    <link rel="stylesheet" href="july-2026-q5a.css?v=2">
+  <script src="../../study-storage.js?v=2"></script>
+</head>
+<body class="exercise-page" data-exercise="july-2026-q5a">
+    <a class="exercise-skip" href="#erd-main">Skip to the exercise</a>
+    <header class="hub-header">
+        <div class="hub-top">
+            <a class="hub-brand" href="../../index.html#home" aria-label="ICT450 Home">
+                <span class="study-brand-mark" aria-hidden="true"><span class="study-icon icon-1"></span></span>
+                <span><strong>ICT450</strong><small>Revision Hub</small></span>
+            </a>
+            <nav class="hub-primary" aria-label="Main navigation">
+                <a href="../../index.html#lecture-notes">Lecture Notes</a>
+                <a href="../../index.html#materials">Study materials</a>
+                <a class="is-active" href="../index.html">Practice</a>
+                <a href="../../index.html#exams">Past exams</a>
+            </nav>
+            <div class="hub-header-actions">
+                <a class="study-search-link" href="../../index.html#search" aria-label="Search">
+                    <span class="study-icon icon-search" aria-hidden="true"></span><span class="search-button-label">Search</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    <main class="page-main exercise-main" id="erd-main" tabindex="-1">
+        <nav class="july-exercise-back" aria-label="Exercise navigation">
+            <a class="exercise-back" id="return-exam" href="../../index.html#exam/JULY26/JULY26-Q5-A"><span aria-hidden="true">←</span> Return to exam question</a>
+            <a class="exercise-back" href="../index.html#erd">ERD exercise library</a>
+        </nav>
+        <div class="exercise-heading">
+            <div class="exercise-title">
+                <h1>Student Merit Activities</h1>
+                <p>July 2026 · Question 5(a) · 16 marks · Crow’s Foot</p>
+            </div>
+            <nav class="erd-view-switch" aria-label="ERD view">
+                <span aria-current="page">Practise</span>
+                <a id="worked-answer" href="../../03-erd-guide/A%20Beginner%27s%20Guide%20to%20Building%20an%20ERD%20from%20Business%20Rules.html?exam=JULY26-Q5-A#full-question">Worked answer</a>
+            </nav>
+        </div>
+        <details class="context-card">
+            <summary>Show full question</summary>
+            <p class="question-links">
+                <a href="../../04-exams/ocr/JULY26%20-%20searchable%20OCR.pdf#page=5" target="_blank" rel="noopener">Open July 2026 Question 5 (PDF)</a>
+            </p>
+            <div class="july-question">
+                <details>
+                    <summary>View the original question extract</summary>
+                    <a href="../../03-erd-guide/assets/july-2026-question-5-source.png" target="_blank" rel="noopener">
+                        <img src="../../03-erd-guide/assets/july-2026-question-5-source.png" width="1350" height="1650" loading="lazy" alt="Original July 2026 Question 5. Open the image at full size.">
+                    </a>
+                </details>
+                <p>Every semester, a large number of students apply to stay at the university hostel. Hostel management manually calculates each student’s total merit points to filter the applications. The Student Merit Activities Database System will manage student activities and automate this calculation.</p>
+                <ol>
+                    <li>Record each student’s ID, name, phone number and programme code.</li>
+                    <li>A student may participate in multiple events. Each event must have at least one participating student. Each participation has a unique ID.</li>
+                    <li>Record each event’s ID, name, date and merit points.</li>
+                    <li>An event may require multiple pieces of equipment. A piece of equipment may be used across multiple events. Record the quantity of each type used at an event.</li>
+                    <li>Record the equipment ID, name and total quantity in store.</li>
+                    <li>Each event is supervised by one staff member. Some staff do not supervise any events. Each event is led by one student, designated the Event Leader.</li>
+                </ol>
+                <p><strong>Q5(a)</strong> Construct a complete Crow’s Foot ERD with the required tables, attributes and relationships that reflects these business rules. <strong>(16 marks)</strong></p>
+            </div>
+        </details>
+
+        <div class="studio-grid">
+            <aside class="bank-panel" aria-labelledby="bank-title">
+                <div class="panel-heading"><h2 id="bank-title">Model bank</h2><p>Select an item, then choose a position. You can also drag items on a desktop.</p></div>
+                <div class="selection-status" id="selection-status"></div>
+                <a class="july-board-jump" href="#board-title">Go to the diagram</a>
+                <div class="bank-groups" id="bank-groups"></div>
+            </aside>
+            <section class="board-panel" aria-labelledby="board-title">
+                <div class="board-head">
+                    <div class="board-title"><h2 id="board-title">Crow’s Foot practice board</h2><p>Place the table names, keys, attributes, relationship names and endpoint symbols on the diagram.</p></div>
+                    <div class="exercise-actions" role="group" aria-label="Exercise actions">
+                        <button class="button" id="reset-button" type="button">Reset</button>
+                        <button class="button primary" id="check-button" type="button">Check model</button>
+                    </div>
+                </div>
+                <div class="progress-wrap">
+                    <span id="progress-text">0 positions filled</span>
+                    <div class="progress-track" role="progressbar" aria-label="Model completion" aria-valuemin="0" aria-valuenow="0" aria-valuemax="1"><div class="progress-bar" id="progress-bar"></div></div>
+                    <p id="placement-save-status" role="status">Placements save in this browser.</p>
+                </div>
+                <div class="workspace">
+                    <div class="diagram-toolbar">
+                        <div class="view-controls" role="group" aria-label="Diagram view">
+                            <button class="button" id="zoom-out" type="button" aria-label="Zoom out">−</button>
+                            <output id="zoom-level" aria-live="polite">100%</output>
+                            <button class="button" id="zoom-in" type="button" aria-label="Zoom in">+</button>
+                            <button class="button" id="zoom-fit" type="button">Fit</button>
+                            <button class="button" id="zoom-reset" type="button">100%</button>
+                        </div>
+                        <div class="board-tools">
+                            <button class="button" id="bank-toggle-button" type="button" aria-expanded="true">Hide model bank</button>
+                            <button class="button" id="colour-hints" type="button" aria-pressed="true">Colour hints</button>
+                        </div>
+                        <a class="july-board-jump" id="goto-bank" href="#bank-title">Go to the model bank</a>
+                    </div>
+                    <div class="canvas-scroll" tabindex="0" role="region" aria-label="Scrollable Crow’s Foot diagram">
+                        <div class="diagram-extent" id="diagram-extent"><div class="diagram-stage" id="diagram-stage"><svg class="diagram-lines" id="diagram-lines" aria-hidden="true"></svg></div></div>
+                    </div>
+                    <div class="board-tools placement-tools" role="group" aria-label="Placement actions">
+                        <button class="button" id="clear-selection-button" type="button">Clear selection</button>
+                        <button class="button" id="remove-button" type="button">Remove item</button>
+                        <button class="button" id="undo-button" type="button">Undo</button>
+                    </div>
+                    <section class="feedback-panel" id="feedback-panel" aria-live="polite" hidden></section>
+                    <details class="relationship-reference">
+                        <summary>Relationship hints</summary>
+                        <div class="relationship-rules" id="relationship-rules"></div>
+                    </details>
+                </div>
+            </section>
+        </div>
+    </main>
+    <nav class="study-mobile-nav" aria-label="Main navigation">
+        <a href="../../index.html#lecture-notes" aria-label="Lecture Notes"><span class="study-icon icon-book" aria-hidden="true"></span><span>Notes</span></a>
+        <a href="../../index.html#materials" aria-label="Study materials"><span class="study-icon icon-folder" aria-hidden="true"></span><span>Materials</span></a>
+        <a href="../index.html" class="is-active"><span class="study-icon icon-pen" aria-hidden="true"></span><span>Practice</span></a>
+        <a href="../../index.html#exams" aria-label="Past exams"><span class="study-icon icon-paper" aria-hidden="true"></span><span>Exams</span></a>
+    </nav>
+    <div class="sr-only" id="live-region" aria-live="assertive"></div>
+    <script src="../../exam-papers.js?v=2"></script>
+    <script src="july-2026-q5a-model.js?v=2"></script>
+    <script src="crow-studio.js?v=2"></script>
+    <script>
+        (() => {
+            const exams = window.ICT450_EXAM_PAPERS;
+            const context = new URLSearchParams(location.search);
+            const paper = exams.byId("JULY26");
+            const part = "JULY26-Q5-A";
+            document.getElementById("return-exam").href = "../../index.html" + exams.route(paper, part, context);
+            const worked = document.getElementById("worked-answer");
+            const guideUrl = new URL(worked.href);
+            for (const [name, value] of exams.filters(context)) guideUrl.searchParams.set(name, value);
+            worked.href = guideUrl.href;
+            document.getElementById("goto-bank").addEventListener("click", () => {
+                const bank = document.getElementById("bank-toggle-button");
+                if (bank.getAttribute("aria-expanded") === "false") bank.click();
+            });
+            const hints = document.getElementById("colour-hints");
+            hints.addEventListener("click", () => {
+                const muted = document.body.classList.toggle("colour-hints-off");
+                hints.setAttribute("aria-pressed", String(!muted));
+            });
+        })();
+    </script>
+</body>
+</html>

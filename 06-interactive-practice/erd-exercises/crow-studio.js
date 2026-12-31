@@ -3,7 +3,6 @@
 
     const config = window.CROW_EXERCISE;
     if (!config) throw new Error("CROW_EXERCISE configuration is missing.");
-    const instructorMode = window.INSTRUCTOR_ANSWER_VIEW === true;
 
     const typeLabels = {
         entity: "Entities",
@@ -19,7 +18,10 @@
     config.relationships.forEach((relationship) => relationship.slots.forEach((slot) => allSlots.push(slot)));
     const slotsById = new Map(allSlots.map((slot) => [slot.id, slot]));
     const state = { selected: null, activeSlotId: null, placements: {}, history: [] };
-    const storageKey = `ict450-crow-${config.id}-${config.version || "v1"}${instructorMode ? "-instructor" : ""}`;
+    const storageKey = `ict450-crow-${config.id}-${config.version || "v1"}`;
+    const study = window.ICT450_STUDY;
+    const titleText = document.querySelector("h1")?.textContent.trim() || "Crow’s Foot exercise";
+    const minimumScale = config.minimumScale || .25;
 
     const bankRoot = document.getElementById("bank-groups");
     const stage = document.getElementById("diagram-stage");
@@ -39,6 +41,7 @@
     const progressBar = document.getElementById("progress-bar");
     const feedback = document.getElementById("feedback-panel");
     const liveRegion = document.getElementById("live-region");
+    const saveStatus = document.getElementById("placement-save-status");
 
     const endpointSvgMarkup = {
         "Exactly one (||)": `<svg viewBox="0 0 48 40" class="cardinality-svg" aria-hidden="true"><line x1="0" y1="20" x2="48" y2="20"/><line x1="13" y1="7" x2="13" y2="33"/><line x1="29" y1="7" x2="29" y2="33"/></svg>`,
@@ -65,24 +68,24 @@
         undoButton.disabled = false;
     }
     function save() {
-        if (instructorMode) return;
-        try { localStorage.setItem(storageKey, JSON.stringify(state.placements)); } catch (error) { /* Continue without persistence. */ }
+        try {
+            window.ICT450_STUDY.setItem(storageKey, JSON.stringify(state.placements));
+            study.touchBoard(storageKey);
+            if (saveStatus) saveStatus.textContent = "Placements saved in this browser.";
+        } catch (error) {
+            if (saveStatus) saveStatus.textContent = "Browser storage is unavailable. Placements are kept on this open page.";
+        }
     }
     function restore() {
-        if (instructorMode) {
-            allSlots.forEach((slot) => {
-                const value = Array.isArray(slot.expected) ? slot.expected[0] : slot.expected;
-                state.placements[slot.id] = { type: slot.type, value };
-            });
-            return;
-        }
         try {
-            const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+            const saved = JSON.parse(window.ICT450_STUDY.getItem(storageKey) || "{}");
+            const restored = {};
             Object.entries(saved).forEach(([id, placement]) => {
                 const slot = slotsById.get(id);
-                if (slot && placement && slot.type === placement.type) state.placements[id] = placement;
+                if (slot && placement && slot.type === placement.type) restored[id] = placement;
             });
-        } catch (error) { state.placements = {}; }
+            state.placements = restored;
+        } catch (error) { /* Keep the in-page placements if the saved data cannot be read. */ }
     }
     function escapeHtml(value) {
         return String(value).replace(/[&<>'"]/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "'": "&#39;", '"': "&quot;" })[character]);
@@ -123,7 +126,6 @@
         removeButton.disabled = !state.placements[id];
     }
     function place(id, item) {
-        if (instructorMode) return;
         const slot = slotsById.get(id);
         if (!slot || slot.type !== item.type) {
             announce(`That position accepts ${slot ? typeLabels[slot.type].toLowerCase() : "another item type"}.`);
@@ -139,7 +141,6 @@
         announce(`${item.value} placed in ${slot.label}.`);
     }
     function removeActive() {
-        if (instructorMode) return;
         const id = state.activeSlotId;
         if (!id || !state.placements[id]) return;
         const label = slotsById.get(id).label;
@@ -154,7 +155,6 @@
         announce(`Removed the item from ${label}.`);
     }
     function undo() {
-        if (instructorMode) return;
         if (!state.history.length) return;
         state.placements = state.history.pop();
         clearValidation();
@@ -165,7 +165,6 @@
         announce("The last model change was undone.");
     }
     function reset() {
-        if (instructorMode) return;
         if (Object.keys(state.placements).length && !window.confirm("Clear every item from this model?")) return;
         remember();
         state.placements = {};
@@ -203,6 +202,9 @@
         });
         feedback.hidden = false;
         feedback.innerHTML = "";
+        if (Object.keys(state.placements).length) {
+            study.recordAttempt("erd",storageKey,titleText,missing.length || incorrect.length ? "Review placements" : "Model complete");
+        }
         const title = document.createElement("h3");
         const text = document.createElement("p");
         if (!missing.length && !incorrect.length) {
@@ -297,10 +299,6 @@
         result.setAttribute("aria-hidden", "true");
         button.append(value, result);
         button.addEventListener("click", () => {
-            if (instructorMode) {
-                announce(`${slot.label}: ${placement.value}.`);
-                return;
-            }
             if (state.selected) place(slot.id, state.selected);
             else {
                 activateSlot(slot.id);
@@ -308,7 +306,6 @@
             }
         });
         button.addEventListener("keydown", (event) => {
-            if (instructorMode) return;
             if ((event.key === "Delete" || event.key === "Backspace") && state.placements[slot.id]) {
                 event.preventDefault();
                 activateSlot(slot.id);
@@ -326,20 +323,6 @@
         return button;
     }
 
-    function applyInstructorMode() {
-        if (!instructorMode) return;
-        document.body.classList.add("instructor-answer-view");
-        studioGrid.classList.add("bank-hidden");
-        bankToggle.hidden = true;
-        ["clear-selection-button", "remove-button", "undo-button", "reset-button", "check-button"].forEach((id) => {
-            const control = document.getElementById(id);
-            if (control) control.hidden = true;
-        });
-        feedback.hidden = false;
-        feedback.className = "feedback-panel success";
-        feedback.innerHTML = `<h3>Instructor answer model</h3><p>All ${allSlots.length} positions are completed using the reviewed model.</p>`;
-        window.requestAnimationFrame(renderConnections);
-    }
     function tableGeometry(table) {
         const card = stage.querySelector(`[data-table-id="${cssEscape(table.id)}"]`);
         if (zoomExtent) {
@@ -390,13 +373,20 @@
         if (relationship.route) {
             const route = relationship.route;
             const port = (box, side, fraction) => {
-                if (side === "left") return [box.left, box.top + (box.bottom - box.top) * fraction];
-                if (side === "right") return [box.right, box.top + (box.bottom - box.top) * fraction];
+                if (side === "left" || side === "right") {
+                    const y = route.offsetY === undefined ? box.top + (box.bottom - box.top) * fraction
+                        : Math.min(box.top + route.offsetY, box.bottom - 8);
+                    return [box[side], y];
+                }
                 if (side === "top") return [box.left + (box.right - box.left) * fraction, box.top];
                 return [box.left + (box.right - box.left) * fraction, box.bottom];
             };
             const start = port(from, route.fromSide, route.fromFraction);
             const end = port(to, route.toSide, route.toFraction);
+            if (Number.isFinite(route.viaY)) {
+                const points = [start, [start[0], route.viaY], [end[0], route.viaY], end];
+                return { points, slots: [start, [(start[0] + end[0]) / 2, route.viaY - 30], end] };
+            }
             const horizontal = route.fromSide === "left" || route.fromSide === "right";
             if (horizontal) {
                 const middleX = (start[0] + end[0]) / 2;
@@ -483,6 +473,8 @@
                 line.setAttribute("y2", geometry.points[1][1]);
             }
             line.classList.add("connector-line");
+            line.dataset.from = relationship.from;
+            line.dataset.to = relationship.to;
             svg.appendChild(line);
 
             relationship.slots.forEach((slot, index) => {
@@ -514,6 +506,7 @@
             const card = document.createElement("article");
             card.className = "table-card diagram-table";
             card.dataset.tableId = table.id;
+            if (table.kind) card.dataset.kind = table.kind;
             card.style.left = `${table.layout.x}%`;
             card.style.top = `${table.layout.y}%`;
             card.style.width = `${table.layout.w || 15}%`;
@@ -562,6 +555,9 @@
             const paragraph = document.createElement("p");
             paragraph.textContent = relationship.rule;
             reminder.append(summary, paragraph);
+            reminder.addEventListener("toggle", () => {
+                if (reminder.open) study.recordHelp("erd",storageKey,titleText,"Relationship hint opened");
+            });
             rulesRoot.appendChild(reminder);
         });
         window.requestAnimationFrame(renderConnections);
@@ -574,13 +570,13 @@
         const oldHeight = stage.offsetHeight * viewScale;
         const centerX = oldWidth ? (canvas.scrollLeft + canvas.clientWidth / 2) / oldWidth : .5;
         const centerY = oldHeight ? (canvas.scrollTop + canvas.clientHeight / 2) / oldHeight : .5;
-        viewScale = Math.max(.25, Math.min(1.6, nextScale));
+        viewScale = Math.max(minimumScale, Math.min(1.6, nextScale));
         fitView = isFit;
         stage.style.transform = `scale(${viewScale})`;
         zoomExtent.style.width = `${stage.offsetWidth * viewScale}px`;
         zoomExtent.style.height = `${stage.offsetHeight * viewScale}px`;
         zoomLevel.textContent = `${Math.round(viewScale * 100)}%`;
-        document.getElementById("zoom-out").disabled = viewScale <= .25;
+        document.getElementById("zoom-out").disabled = viewScale <= minimumScale;
         document.getElementById("zoom-in").disabled = viewScale >= 1.6;
         document.getElementById("zoom-fit").setAttribute("aria-pressed", String(isFit));
         canvas.scrollLeft = centerX * stage.offsetWidth * viewScale - canvas.clientWidth / 2;
@@ -604,6 +600,8 @@
     document.getElementById("undo-button").addEventListener("click", undo);
     document.getElementById("reset-button").addEventListener("click", reset);
     document.getElementById("check-button").addEventListener("click", checkAnswers);
+    document.getElementById("worked-answer")?.addEventListener("click", () =>
+        study.recordHelp("erd",storageKey,titleText,"Worked guide opened"));
     bankToggle.addEventListener("click", () => {
         const hidden = studioGrid.classList.toggle("bank-hidden");
         bankToggle.textContent = hidden ? "Show model bank" : "Hide model bank";
@@ -619,7 +617,6 @@
     renderWorkspace();
     updateProgress();
     clearSelection();
-    applyInstructorMode();
     window.requestAnimationFrame(fitDiagram);
     undoButton.disabled = true;
     removeButton.disabled = true;
@@ -627,4 +624,20 @@
         if (fitView) fitDiagram();
         renderConnections();
     }));
+    if (config.syncOnReturn) {
+        window.addEventListener("pageshow", (event) => {
+            if (!event.persisted) return;
+            const previous = JSON.stringify(state.placements);
+            restore();
+            if (JSON.stringify(state.placements) === previous) return;
+            state.history = [];
+            state.activeSlotId = null;
+            undoButton.disabled = true;
+            removeButton.disabled = true;
+            clearSelection();
+            clearValidation();
+            renderWorkspace();
+            updateProgress();
+        });
+    }
 })();

@@ -1,0 +1,84 @@
+.assessment-shortcut { margin: 24px 0 0; }
+
+.assessment-header,
+.assessment-section {
+  padding: clamp(16px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fff;
+}
+
+.assessment-header {
+  margin-top: 12px;
+  border-inline-start: 4px solid var(--blue);
+}
+
+.assessment-header h1 { font-size: clamp(1.65em, 1.25em + 1.3vw, 2.45em); }
+.assessment-header p { margin: 8px 0 14px; }
+.assessment-section { margin-top: 18px; }
+.assessment-section h2 { margin: 0 0 8px; }
+.assessment-section > p { margin: 0 0 14px; }
+.assessment-prep :is(a, h1, h2, h3) { overflow-wrap: anywhere; }
+.assessment-prep :is(.primary-action, .secondary-action, .study-text-link) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+}
+
+.assessment-papers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assessment-papers a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 3px 8px;
+  align-content: center;
+  min-height: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--navy);
+  background: var(--ice);
+  text-decoration: none;
+}
+
+.assessment-papers a:hover { border-color: var(--blue); }
+.assessment-papers a:hover strong { text-decoration: underline; }
+.assessment-file-type { grid-column: 1; color: var(--blue2); font-size: .85em; font-weight: 700; }
+.assessment-papers strong { grid-column: 1; }
+.assessment-papers .study-icon { grid-area: 1 / 2 / span 2; align-self: center; color: var(--blue2); }
+
+.assessment-self-check {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.assessment-self-check h3, .assessment-project h3 { margin: 0 0 4px; font-size: 1.05em; }
+.assessment-self-check p, .assessment-project p { margin: 0; }
+.assessment-project {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.assessment-project li { background: var(--ice); }
+
+@media (max-width: 620px) {
+  .assessment-project { grid-template-columns: 1fr; }
+}
